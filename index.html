@@ -6,6 +6,7 @@
     <title>Sistem Internal Cabang Ciledug</title>
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
     <style>
         .bg-database {
             background: linear-gradient(rgba(15, 23, 42, 0.85), rgba(15, 23, 42, 0.95)), 
@@ -24,7 +25,7 @@
                 SELAMAT DATANG DI SISTEM INTERNAL
             </h1>
             <p class="text-slate-400 text-lg mb-8">
-                Database Cabang Ciledug 2026 | By : Wisnu Mustika Adhi | v3.4.4 | Last Update : 16 November 2026
+                Database Cabang Ciledug 2026 | By : Wisnu Mustika Adhi | v 3.5.0 Cek Status MDISGO | Last Update : 12 Desember 2026
             </p>
             
             <button id="btn-mulai-akses" onclick="bukaMenuUtama(this)" class="cursor-pointer bg-gradient-to-r from-indigo-600 to-cyan-600 hover:from-indigo-500 hover:to-cyan-500 text-white font-semibold px-8 py-4 rounded-xl shadow-lg shadow-indigo-500/30 hover:shadow-indigo-500/50 transition-all transform hover:-translate-y-1 active:translate-y-0 text-lg">
@@ -106,8 +107,8 @@
                             <button onclick="gantiTab('db-monitoring-staf')" id="btn-db-monitoring-staf" class="sub-tab-btn w-full flex items-center gap-2 px-3 py-2 text-sm rounded-lg text-left text-slate-400 hover:text-slate-200 transition-all cursor-pointer">
                                 <i class="fas fa-binoculars text-[10px] w-4 text-center"></i> Monitoring 2026
                             </button>
-                            <button onclick="gantiTab('db-monitoring-2025')" id="btn-db-monitoring-2025" class="sub-tab-btn w-full flex items-center gap-2 px-3 py-2 text-sm rounded-lg text-left text-slate-400 hover:text-slate-200 transition-all cursor-pointer">
-                                <i class="fas fa-history text-[10px] w-4 text-center"></i> Monitoring 2025
+                            <button onclick="gantiTab('db-status-anggota-staf')" id="btn-db-status-anggota-staf" class="sub-tab-btn w-full flex items-center gap-2 px-3 py-2 text-sm rounded-lg text-left text-slate-400 hover:text-slate-200 transition-all cursor-pointer">
+                                <i class="fas fa-id-card-alt text-[10px] w-4 text-center"></i> Status Anggota Staf
                             </button>
                         </div>
                     </div>
@@ -129,11 +130,8 @@
                             <button onclick="gantiTab('mis-info')" id="btn-mis-info" class="sub-tab-btn w-full flex items-center gap-2 px-3 py-2 text-sm rounded-lg text-left text-slate-400 hover:text-slate-200 transition-all cursor-pointer">
                                 <i class="fas fa-bell text-[10px] w-4 text-center"></i> Update Information
                             </button>
-                            <button onclick="gantiTab('mis-belum-monitoring')" id="btn-mis-belum-monitoring" class="sub-tab-btn w-full flex items-center gap-2 px-3 py-2 text-sm rounded-lg text-left text-slate-400 hover:text-slate-200 transition-all cursor-pointer">
-                                <i class="fas fa-clipboard-list text-[10px] w-4 text-center"></i> Data Belum Dimonitoring
-                            </button>
-                            <button onclick="gantiTab('mis-device-akses')" id="btn-mis-device-akses" class="sub-tab-btn w-full flex items-center gap-2 px-3 py-2 text-sm rounded-lg text-left text-slate-400 hover:text-slate-200 transition-all cursor-pointer">
-                                <i class="fas fa-mobile-alt text-[10px] w-4 text-center"></i> Device Akses
+                            <button onclick="gantiTab('mis-update-status-anggota')" id="btn-mis-update-status-anggota" class="sub-tab-btn w-full flex items-center gap-2 px-3 py-2 text-sm rounded-lg text-left text-slate-400 hover:text-slate-200 transition-all cursor-pointer">
+                                <i class="fas fa-file-upload text-[10px] w-4 text-center"></i> Update Status Anggota Staf
                             </button>
                         </div>
                     </div>
@@ -342,27 +340,17 @@
                                 <p class="text-xs text-slate-500">📅 Update Setiap Hari Nya</p>
                             </div>
 
-                            <!-- Sub Menu: Monitoring 2025 -->
+                            <!-- Sub Menu 7: Status Anggota Staf -->
                             <div class="border-l-3 border-cyan-500 pl-4">
                                 <h4 class="text-base font-bold text-slate-100 flex items-center gap-2 mb-1">
-                                    <i class="fas fa-history text-amber-400"></i> Monitoring 2025
+                                    <i class="fas fa-id-card-alt text-cyan-400"></i> Status Anggota Staf
                                 </h4>
                                 <p class="text-slate-400 text-sm mb-2">
-                                    <span class="font-semibold text-slate-300">Fungsi:</span> Rekap sisa tunggakan monitoring staf untuk pencairan tahun 2025
-                                </p>
-                                <p class="text-xs text-slate-500">📅 Update Setiap Hari Nya</p>
-                            </div>
-
-                            <!-- Sub Menu 7: Validasi Data Anggota -->
-                            <div class="border-l-3 border-cyan-500 pl-4">
-                                <h4 class="text-base font-bold text-slate-100 flex items-center gap-2 mb-1">
-                                    <i class="fas fa-user-check text-lime-400"></i> Validasi Data Anggota
-                                </h4>
-                                <p class="text-slate-400 text-sm mb-2">
-                                    <span class="font-semibold text-slate-300">Fungsi:</span> Kekurangan data yang ada di arsip digital
+                                    <span class="font-semibold text-slate-300">Fungsi:</span> Rekap jumlah staf, jumlah anggota, ketersediaan barcode, dan status login anggota per staf
                                 </p>
                                 <p class="text-xs text-slate-500">📅 Update Sesuai Kebutuhan</p>
                             </div>
+
                         </div>
                     </div>
 
@@ -665,76 +653,72 @@
                 </div>
             </section>
 
-            <!-- SUB MENU: MONITORING 2025 -->
-            <section id="content-db-monitoring-2025" class="tab-content hidden animate-fade-in">
+            <!-- SUB MENU: Status Anggota Staf -->
+            <section id="content-db-status-anggota-staf" class="tab-content hidden animate-fade-in">
                 <header class="mb-6">
-                    <h2 class="text-2xl font-bold text-slate-100 flex items-center gap-2">
-                        <i class="fas fa-history text-amber-400"></i> Monitoring 2025
-                    </h2>
-                    <p class="text-slate-400 text-sm">Total tunggakan monitoring per staf (Pencairan Januari 2025 Sampai Dengan Desember 2025) Hanya Pencairan Umum dan Mikrobisnis Saja</p>
-                    <div id="total-keseluruhan-monitoring-2025" class="hidden mt-3 inline-flex items-center gap-3 bg-amber-500/10 border border-amber-500/30 rounded-xl px-4 py-2.5">
-                        <i class="fas fa-calculator text-amber-400 text-sm"></i>
-                        <span class="text-sm text-slate-300">Total Keseluruhan Semua Staf:</span>
-                        <span id="angka-total-monitoring-2025" class="font-mono font-extrabold text-amber-400 text-base tracking-wide"></span>
-                        <span class="text-xs text-slate-500">tunggakan</span>
-                    </div>
+                    <h2 class="text-2xl font-bold text-slate-100 flex items-center gap-2"><i class="fas fa-id-card-alt text-cyan-400"></i> Status Anggota Staf</h2>
+                    <p class="text-slate-400 text-sm">Rekap Jumlah Anggota, Barcode, dan Status Login Setiap Staf</p>
                 </header>
 
-                <div id="container-monitoring-2025" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
-                    <p class="text-slate-400 italic text-sm col-span-full text-center py-4"><i class="fas fa-spinner fa-spin mr-2"></i>Menghubungkan ke server cloud...</p>
+                <div class="mb-6 flex flex-wrap items-center gap-3">
+                    <button onclick="muatStatusAnggotaStaf(this)" class="cursor-pointer bg-emerald-600 hover:bg-emerald-500 text-white font-medium text-sm px-5 py-2.5 rounded-xl shadow-lg shadow-emerald-950/40 transition-all flex items-center gap-2">
+                        <i class="fas fa-sync-alt"></i> Update Status
+                    </button>
+                    <span id="sa-info-sumber" class="text-xs text-slate-500"></span>
+                </div>
+
+                <!-- Ringkasan Total Keseluruhan -->
+                <div id="ringkasan-status-anggota" class="hidden mb-6 grid grid-cols-2 lg:grid-cols-4 gap-3">
+                    <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-3 text-center">
+                        <div class="w-8 h-8 rounded-xl bg-indigo-500/15 text-indigo-400 flex items-center justify-center mx-auto mb-2">
+                            <i class="fas fa-user-tie text-xs"></i>
+                        </div>
+                        <p class="text-[10px] text-slate-400 leading-tight mb-1">Jumlah Staf</p>
+                        <p id="sa-total-staf" class="text-xl font-extrabold text-indigo-400">0</p>
+                        <p class="text-[9px] text-slate-500 mt-0.5">Staf</p>
+                    </div>
+                    <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-3 text-center">
+                        <div class="w-8 h-8 rounded-xl bg-cyan-500/15 text-cyan-400 flex items-center justify-center mx-auto mb-2">
+                            <i class="fas fa-users text-xs"></i>
+                        </div>
+                        <p class="text-[10px] text-slate-400 leading-tight mb-1">Jumlah Anggota</p>
+                        <p id="sa-total-anggota" class="text-xl font-extrabold text-cyan-400">0</p>
+                        <p class="text-[9px] text-slate-500 mt-0.5">Anggota</p>
+                    </div>
+                    <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-3 text-center">
+                        <div class="w-8 h-8 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center mx-auto mb-2">
+                            <i class="fas fa-barcode text-xs"></i>
+                        </div>
+                        <p class="text-[10px] text-slate-400 leading-tight mb-1">Barcode</p>
+                        <p class="text-sm font-extrabold leading-tight"><span id="sa-barcode-ada" class="text-emerald-400">0</span> <span class="text-[9px] font-normal text-slate-500">Ada</span></p>
+                        <p class="text-sm font-extrabold leading-tight"><span id="sa-barcode-tidak" class="text-rose-400">0</span> <span class="text-[9px] font-normal text-slate-500">Tidak Ada</span></p>
+                    </div>
+                    <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-3 text-center">
+                        <div class="w-8 h-8 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center mx-auto mb-2">
+                            <i class="fas fa-sign-in-alt text-xs"></i>
+                        </div>
+                        <p class="text-[10px] text-slate-400 leading-tight mb-1">Status Login</p>
+                        <p class="text-sm font-extrabold leading-tight"><span id="sa-login-sudah" class="text-emerald-400">0</span> <span class="text-[9px] font-normal text-slate-500">Login</span></p>
+                        <p class="text-sm font-extrabold leading-tight"><span id="sa-login-belum" class="text-rose-400">0</span> <span class="text-[9px] font-normal text-slate-500">Tidak Login</span></p>
+                    </div>
+                </div>
+
+                <!-- Kendala Belum Login (total semua staf) -->
+                <div id="ringkasan-kendala-login" class="hidden mb-6 bg-slate-900/70 border border-slate-800 rounded-2xl p-4">
+                    <div class="flex items-center gap-2 mb-3">
+                        <div class="w-8 h-8 rounded-xl bg-rose-500/15 text-rose-400 flex items-center justify-center">
+                            <i class="fas fa-exclamation-circle text-xs"></i>
+                        </div>
+                        <p class="text-sm font-bold text-slate-200">Kendala Belum Login</p>
+                        <span id="sa-kendala-total" class="ml-auto text-xs bg-slate-900 px-2 py-1 rounded-lg border border-slate-800 font-mono text-rose-400 font-semibold">0 Anggota</span>
+                    </div>
+                    <div id="sa-kendala-daftar" class="grid grid-cols-2 lg:grid-cols-5 gap-3"></div>
+                </div>
+
+                <div id="container-status-anggota-staf" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <p class="text-slate-400 italic text-sm text-center py-8 col-span-full"><i class="fas fa-spinner fa-spin mr-2"></i>Menghubungkan ke server cloud...</p>
                 </div>
             </section>
-
-            <!-- SUB MENU: VALIDASI DATA ANGGOTA -->
-            <section id="content-db-validasi-anggota" class="tab-content hidden animate-fade-in">
-                <header class="mb-6">
-                    <h2 class="text-2xl font-bold text-slate-100 flex items-center gap-2">
-                        <i class="fas fa-user-check text-emerald-400"></i> Validasi Data Anggota
-                    </h2>
-                    <p class="text-slate-400 text-sm">Pilih nama staf untuk melihat dan memvalidasi data anggotanya.</p>
-                </header>
-
-                <!-- TAMPILAN 1: LIST NAMA STAF -->
-                <div id="validasi-anggota-view-staf">
-                    <div id="container-validasi-anggota-staf" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
-                        <p class="text-slate-400 italic text-sm col-span-full text-center py-4"><i class="fas fa-spinner fa-spin mr-2"></i>Menghubungkan ke server cloud...</p>
-                    </div>
-                </div>
-
-                <!-- TAMPILAN 2: TABEL DATA ANGGOTA PER STAF -->
-                <div id="validasi-anggota-view-tabel" class="hidden">
-                    <div class="flex flex-col sm:flex-row sm:items-center gap-3 mb-5">
-                        <button onclick="kembaliKeListStafValidasi()" class="cursor-pointer bg-slate-800 hover:bg-slate-700 text-slate-300 font-medium text-sm px-4 py-2.5 rounded-xl transition-all flex items-center gap-2 w-fit">
-                            <i class="fas fa-arrow-left"></i> Kembali
-                        </button>
-                        <h3 id="judul-staf-validasi-anggota" class="text-lg font-bold text-slate-100"></h3>
-                    </div>
-
-                    <div class="relative mb-5 max-w-md">
-                        <i class="fas fa-search absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 text-sm"></i>
-                        <input type="text" id="cari-validasi-anggota" onkeyup="cariValidasiAnggota()" placeholder="Cari berdasarkan nama, id, atau center..." class="w-full bg-slate-950 border border-slate-800 rounded-xl pl-9 pr-4 py-2.5 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500 transition-colors">
-                    </div>
-
-                    <div class="bg-slate-950/40 border border-slate-800 rounded-2xl overflow-x-auto">
-                        <table class="w-full text-sm text-left whitespace-nowrap">
-                            <thead class="bg-slate-900/60 text-slate-400 text-xs uppercase">
-                                <tr>
-                                    <th class="py-3 px-4 text-center">Nomor</th>
-                                    <th class="py-3 px-4">Kode Center</th>
-                                    <th class="py-3 px-4">No ID</th>
-                                    <th class="py-3 px-4">Nama Anggota</th>
-                                    <th class="py-3 px-4">Kondisi Center</th>
-                                    <th class="py-3 px-4">Hari</th>
-                                    <th class="py-3 px-4">Keterangan</th>
-                                </tr>
-                            </thead>
-                            <tbody id="tbody-validasi-anggota" class="divide-y divide-slate-900 text-slate-300">
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            </section>
-
 
             <section id="content-mis-progres" class="tab-content hidden animate-fade-in">
                 <header class="mb-6 border-b border-slate-800 pb-4">
@@ -869,91 +853,132 @@
                 </div>
             </section>
 
-            <section id="content-mis-belum-monitoring" class="tab-content hidden animate-fade-in">
+            <!-- SUB MENU MIS: Update Status Anggota Staf -->
+            <section id="content-mis-update-status-anggota" class="tab-content hidden animate-fade-in">
                 <header class="mb-6 border-b border-slate-800 pb-4">
-                    <h2 class="text-2xl font-bold text-slate-100 flex items-center gap-2">
-                        <i class="fas fa-clipboard-list text-rose-400"></i> Data Belum Dimonitoring
-                    </h2>
-                    <p class="text-slate-400 text-sm">Daftar pinjaman cair yang belum dilakukan monitoring oleh staf lapang.</p>
+                    <h2 class="text-2xl font-bold text-slate-100 flex items-center gap-2"><i class="fas fa-file-upload text-cyan-400"></i> Update Status Anggota Staf</h2>
+                    <p class="text-slate-400 text-sm">Edit data langsung di tabel seperti spreadsheet, atau import dari file Excel/CSV. Setelah disimpan, hasilnya langsung tampil di sub menu Status Anggota Staf.</p>
                 </header>
 
-                <div class="space-y-4 mb-6">
-                    <div>
-                        <button onclick="sinkronBelumMonitoring(this)" class="cursor-pointer bg-emerald-600 hover:bg-emerald-500 text-white font-medium text-sm px-5 py-2.5 rounded-xl shadow-lg shadow-emerald-950/40 transition-all flex items-center gap-2">
-                            <i class="fas fa-sync-alt"></i> Sinkron Server
-                        </button>
+                <!-- Info data tersimpan -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
+                    <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-3 text-center">
+                        <p class="text-[10px] text-slate-400 mb-1">Data Tersimpan</p>
+                        <p id="ua-info-total" class="text-xl font-extrabold text-cyan-400">0</p>
+                        <p class="text-[9px] text-slate-500">Anggota</p>
                     </div>
-                    <div class="max-w-md relative">
-                        <span class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-slate-400">
-                            <i class="fas fa-search text-xs"></i>
-                        </span>
-                        <input type="text" id="cari-belum-monitoring" onkeyup="cariBelumMonitoring()" placeholder="Cari berdasarkan nama, id, no pinjaman, center, atau staf..." class="w-full bg-slate-950 border border-slate-800 rounded-xl pl-9 pr-4 py-2.5 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500 transition-colors">
+                    <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-3 text-center">
+                        <p class="text-[10px] text-slate-400 mb-1">Sumber Data</p>
+                        <p id="ua-info-sumber" class="text-sm font-bold text-slate-200 mt-2">-</p>
                     </div>
-                </div>
-
-                <div class="bg-slate-950/40 border border-slate-800 rounded-2xl overflow-hidden shadow-xl">
-                    <div class="overflow-x-auto">
-                        <table class="w-full text-left border-collapse whitespace-nowrap text-xs md:text-sm">
-                            <thead>
-                                <tr class="bg-slate-950 text-slate-300 font-semibold border-b border-slate-800 tracking-wide">
-                                    <th class="py-3.5 px-4 text-center">No</th>
-                                    <th class="py-3.5 px-4">Id</th>
-                                    <th class="py-3.5 px-4">No Pinjaman</th>
-                                    <th class="py-3.5 px-4">Nama Anggota</th>
-                                    <th class="py-3.5 px-4">Kode Center</th>
-                                    <th class="py-3.5 px-4">Tanggal Cair</th>
-                                    <th class="py-3.5 px-4">Nama Staf</th>
-                                </tr>
-                            </thead>
-                            <tbody id="tbody-belum-monitoring" class="divide-y divide-slate-900 text-slate-300">
-                                <tr><td colspan="7" class="text-center py-8 text-slate-500 italic">Belum ada data. Klik "Sinkron Server" untuk memuat data.</td></tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            </section>
-
-            <section id="content-mis-device-akses" class="tab-content hidden animate-fade-in">
-                <header class="mb-6 border-b border-slate-800 pb-4">
-                    <h2 class="text-2xl font-bold text-slate-100 flex items-center gap-2">
-                        <i class="fas fa-mobile-alt text-cyan-400"></i> Device Akses
-                    </h2>
-                    <p class="text-slate-400 text-sm">Log otomatis perangkat (brand, model/tipe, nama perangkat) setiap kali user membuka sistem via tombol "Mulai Akses", beserta menu/submenu apa saja yang dibuka pada sesi tersebut.</p>
-                </header>
-
-                <div class="space-y-4 mb-6">
-                    <div>
-                        <button onclick="sinkronDeviceAkses(this)" class="cursor-pointer bg-emerald-600 hover:bg-emerald-500 text-white font-medium text-sm px-5 py-2.5 rounded-xl shadow-lg shadow-emerald-950/40 transition-all flex items-center gap-2">
-                            <i class="fas fa-sync-alt"></i> Sinkron Server
-                        </button>
-                    </div>
-                    <div class="max-w-md relative">
-                        <span class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-slate-400">
-                            <i class="fas fa-search text-xs"></i>
-                        </span>
-                        <input type="text" id="cari-device-akses" onkeyup="cariDeviceAkses()" placeholder="Cari berdasarkan brand, model, nama perangkat, atau menu..." class="w-full bg-slate-950 border border-slate-800 rounded-xl pl-9 pr-4 py-2.5 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500 transition-colors">
+                    <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-3 text-center">
+                        <p class="text-[10px] text-slate-400 mb-1">Terakhir Diupdate</p>
+                        <p id="ua-info-waktu" class="text-sm font-bold text-slate-200 mt-2">-</p>
                     </div>
                 </div>
 
-                <div class="bg-slate-950/40 border border-slate-800 rounded-2xl overflow-hidden shadow-xl">
-                    <div class="overflow-x-auto">
-                        <table class="w-full text-left border-collapse whitespace-nowrap text-xs md:text-sm">
-                            <thead>
-                                <tr class="bg-slate-950 text-slate-300 font-semibold border-b border-slate-800 tracking-wide">
-                                    <th class="py-3.5 px-4 text-center">No</th>
-                                    <th class="py-3.5 px-4">Waktu Akses</th>
-                                    <th class="py-3.5 px-4">Brand</th>
-                                    <th class="py-3.5 px-4">Model / Tipe</th>
-                                    <th class="py-3.5 px-4">Nama Perangkat</th>
-                                    <th class="py-3.5 px-4">Lokasi</th>
-                                    <th class="py-3.5 px-4">Menu Diakses</th>
-                                </tr>
-                            </thead>
-                            <tbody id="tbody-device-akses" class="divide-y divide-slate-900 text-slate-300">
-                                <tr><td colspan="7" class="text-center py-8 text-slate-500 italic">Belum ada data. Klik "Sinkron Server" untuk memuat data.</td></tr>
-                            </tbody>
-                        </table>
+                <!-- Editor tabel (tampilan spreadsheet) -->
+                <div id="ua-grid-pesan" class="hidden mb-3"></div>
+
+                <div class="flex flex-wrap items-center gap-2 mb-3">
+                    <button onclick="tambahBarisGrid()" class="cursor-pointer bg-emerald-600 hover:bg-emerald-500 text-white font-medium text-xs px-4 py-2 rounded-xl transition-all flex items-center gap-2">
+                        <i class="fas fa-plus"></i> Tambah Data
+                    </button>
+                    <button id="ua-btn-hapus-grid" onclick="hapusTerpilihGrid()" class="cursor-pointer bg-rose-600 hover:bg-rose-500 text-white font-medium text-xs px-4 py-2 rounded-xl transition-all flex items-center gap-2">
+                        <i class="fas fa-trash-alt"></i> Hapus Data
+                    </button>
+                    <button id="ua-btn-simpan-grid" onclick="simpanGridStatusAnggota()" disabled class="cursor-pointer bg-cyan-600 hover:bg-cyan-500 disabled:opacity-40 disabled:cursor-not-allowed text-white font-medium text-xs px-4 py-2 rounded-xl transition-all flex items-center gap-2">
+                        <i class="fas fa-save"></i> Simpan Perubahan
+                    </button>
+                    <button onclick="bukaImportStatusAnggota()" class="cursor-pointer bg-slate-800 hover:bg-slate-700 text-slate-300 font-medium text-xs px-4 py-2 rounded-xl transition-all flex items-center gap-2">
+                        <i class="fas fa-file-import"></i> Import File
+                    </button>
+                    <div class="relative flex-1 min-w-[160px] sm:max-w-xs ml-auto">
+                        <i class="fas fa-search absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 text-xs"></i>
+                        <input id="ua-grid-cari" type="text" oninput="cariGridStatusAnggota(this.value)" placeholder="Cari ID, nama, staf..." class="w-full bg-slate-950/60 border border-slate-800 rounded-xl pl-8 pr-3 py-2 text-xs text-slate-200 outline-none focus:border-cyan-500">
                     </div>
+                </div>
+
+                <div id="ua-bar-perubahan" class="hidden mb-3">
+                    <div class="flex flex-wrap items-center gap-3 bg-amber-500/10 border border-amber-500/30 text-amber-300 rounded-xl px-4 py-2.5 text-xs">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <span id="ua-teks-perubahan" class="flex-1"></span>
+                        <button onclick="batalkanPerubahanGrid()" class="cursor-pointer underline hover:text-amber-200">Batalkan perubahan</button>
+                    </div>
+                </div>
+
+                <div class="border border-slate-800 rounded-xl overflow-hidden bg-slate-950/40">
+                    <div id="ua-grid" class="overflow-auto max-h-[65vh]"></div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-2 mt-3 text-xs text-slate-400">
+                    <span id="ua-grid-info"></span>
+                    <div class="flex items-center gap-2">
+                        <button id="ua-grid-prev" onclick="gantiHalamanGrid(-1)" class="cursor-pointer bg-slate-800 hover:bg-slate-700 disabled:opacity-40 disabled:cursor-not-allowed px-3 py-1.5 rounded-lg">&lsaquo; Sebelumnya</button>
+                        <span id="ua-grid-hal" class="font-mono"></span>
+                        <button id="ua-grid-next" onclick="gantiHalamanGrid(1)" class="cursor-pointer bg-slate-800 hover:bg-slate-700 disabled:opacity-40 disabled:cursor-not-allowed px-3 py-1.5 rounded-lg">Berikutnya &rsaquo;</button>
+                    </div>
+                </div>
+                <p id="ua-grid-catatan" class="text-[11px] text-amber-400 mt-2"></p>
+                <p class="text-[11px] text-slate-500 mt-2">Klik sel untuk mengedit, tekan Enter untuk pindah ke baris bawah. ID anggota yang sudah tersimpan tidak bisa diubah (hapus lalu tambah baru jika salah). Perubahan baru tersimpan dan tampil di Status Anggota Staf setelah klik <b>Simpan Perubahan</b>.</p>
+
+                <!-- Import dari file -->
+                <details id="ua-import" class="mt-8 bg-slate-900/40 border border-slate-800 rounded-2xl">
+                    <summary class="cursor-pointer select-none px-4 py-3 text-sm font-bold text-slate-200 flex items-center gap-2">
+                        <i class="fas fa-file-import text-cyan-400"></i> Import / Hapus Massal dari File (Excel/CSV)
+                        <i class="fas fa-chevron-down text-[10px] text-slate-500 ml-auto"></i>
+                    </summary>
+                    <div class="p-4 pt-1">
+                <!-- 1. Pilih opsi -->
+                <p class="text-xs font-semibold text-slate-400 mb-2 uppercase tracking-wide">1. Pilih Opsi</p>
+                <div class="grid grid-cols-2 gap-3 mb-4">
+                    <button id="ua-opsi-tambah" onclick="pilihOpsiUpdateStatus('tambah')" class="cursor-pointer border rounded-2xl p-4 text-left transition-all">
+                        <i class="fas fa-plus-circle text-lg mb-1"></i>
+                        <p class="font-bold text-sm">Tambahkan Data</p>
+                        <p class="text-[11px] opacity-70">Tambah anggota baru atau perbarui yang sudah ada</p>
+                    </button>
+                    <button id="ua-opsi-hapus" onclick="pilihOpsiUpdateStatus('hapus')" class="cursor-pointer border rounded-2xl p-4 text-left transition-all">
+                        <i class="fas fa-trash-alt text-lg mb-1"></i>
+                        <p class="font-bold text-sm">Hapus Data</p>
+                        <p class="text-[11px] opacity-70">Hapus anggota berdasarkan ID di dalam file</p>
+                    </button>
+                </div>
+                <div id="ua-petunjuk" class="text-xs text-slate-400 bg-slate-950/50 border border-slate-800 rounded-xl p-3 mb-6"></div>
+
+                <!-- 2. Upload file -->
+                <p class="text-xs font-semibold text-slate-400 mb-2 uppercase tracking-wide">2. Upload File</p>
+                <label id="ua-dropzone" for="ua-file"
+                       ondragover="event.preventDefault(); this.classList.add('border-cyan-500')"
+                       ondragleave="this.classList.remove('border-cyan-500')"
+                       ondrop="event.preventDefault(); this.classList.remove('border-cyan-500'); pilihFileUploadStatus(event.dataTransfer.files[0])"
+                       class="block cursor-pointer border-2 border-dashed border-slate-700 hover:border-cyan-500/60 bg-slate-950/40 rounded-2xl p-8 text-center transition-all">
+                    <i class="fas fa-cloud-upload-alt text-3xl text-cyan-400 mb-2"></i>
+                    <p class="text-sm font-semibold text-slate-200">Klik untuk memilih file atau tarik file ke sini</p>
+                    <p class="text-[11px] text-slate-500 mt-1">Format: .xlsx, .xls, .csv, .ods</p>
+                    <p id="ua-nama-file" class="text-xs text-cyan-400 font-mono mt-2"></p>
+                    <input id="ua-file" type="file" accept=".xlsx,.xls,.xlsm,.ods,.csv,.tsv,.txt" class="hidden" onchange="pilihFileUploadStatus(this.files[0])">
+                </label>
+                <div class="mt-3">
+                    <button onclick="unduhTemplateUpdateStatus()" class="cursor-pointer bg-slate-800 hover:bg-slate-700 text-slate-300 font-medium text-xs px-4 py-2 rounded-xl transition-all flex items-center gap-2 w-fit">
+                        <i class="fas fa-download"></i> Unduh Template CSV
+                    </button>
+                </div>
+
+                <div id="ua-preview" class="hidden mt-6"></div>
+                <div id="ua-hasil" class="hidden mt-6"></div>
+
+                    </div>
+                </details>
+
+                <!-- Kosongkan semua data -->
+                <div class="mt-10 border border-rose-500/20 bg-rose-500/5 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center gap-3">
+                    <div class="flex-1">
+                        <p class="text-sm font-bold text-rose-400"><i class="fas fa-exclamation-triangle mr-1"></i>Kosongkan Semua Data</p>
+                        <p class="text-xs text-slate-400">Menghapus seluruh data Status Anggota Staf (termasuk data contoh) agar bisa mulai dari awal.</p>
+                    </div>
+                    <button onclick="hapusSemuaDataStatusAnggota()" class="cursor-pointer bg-rose-600 hover:bg-rose-500 text-white font-medium text-xs px-4 py-2 rounded-xl transition-all flex items-center gap-2">
+                        <i class="fas fa-trash-alt"></i> Kosongkan
+                    </button>
                 </div>
             </section>
 
@@ -981,29 +1006,6 @@
             <!-- Body modal: list anggota -->
             <div id="modal-double-body" class="overflow-y-auto px-5 py-4 space-y-3 flex-1">
             </div>
-        </div>
-    </div>
-
-    <!-- MODAL: Data Belum Dimonitoring 2025 Per Staf -->
-    <div id="modal-monitoring-2025" class="hidden fixed inset-0 z-[999] flex items-end sm:items-center justify-center" style="background:rgba(2,6,23,0.80);backdrop-filter:blur(6px);" onclick="tutupModalMonitoring2025(event)">
-        <div class="bg-slate-900 border border-slate-800 w-full sm:max-w-lg max-h-[85vh] rounded-t-3xl sm:rounded-3xl shadow-2xl flex flex-col" onclick="event.stopPropagation()">
-            <div class="flex items-center justify-between px-5 py-4 border-b border-slate-800">
-                <div class="flex items-center gap-3">
-                    <div class="w-9 h-9 rounded-xl bg-rose-500/15 text-rose-400 flex items-center justify-center"><i class="fas fa-clipboard-list text-sm"></i></div>
-                    <div>
-                        <h3 id="modal-monitoring-2025-judul" class="font-bold text-slate-100 text-sm">Belum Dimonitoring 2025</h3>
-                        <p class="text-[11px] text-slate-500">Daftar anggota yang belum dimonitoring</p>
-                    </div>
-                </div>
-                <button onclick="tutupModalMonitoring2025()" class="w-8 h-8 flex items-center justify-center rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 transition-all cursor-pointer"><i class="fas fa-times text-xs"></i></button>
-            </div>
-            <div class="px-5 pt-4">
-                <div class="relative">
-                    <span class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-slate-400"><i class="fas fa-search text-xs"></i></span>
-                    <input type="text" id="cari-modal-monitoring-2025" oninput="cariModalMonitoring2025()" placeholder="Cari nama, id, no pinjaman, atau center..." class="w-full bg-slate-950 border border-slate-800 rounded-xl pl-9 pr-4 py-2.5 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500 transition-colors">
-                </div>
-            </div>
-            <div id="modal-monitoring-2025-body" class="overflow-y-auto px-5 py-4 space-y-3 flex-1"></div>
         </div>
     </div>
 
@@ -1120,24 +1122,13 @@
         // "Belum_Monitoring" milik Anda. Karena ditulis langsung di sini (bukan
         // localStorage), semua user yang membuka dashboard akan otomatis membaca
         // data yang sama tanpa perlu setting apapun di perangkat masing-masing.
-        // ▼ URL Web App GS khusus MONITORING 2025 (mandiri, spreadsheet sendiri).
-        // Ganti dengan URL hasil Deploy dari Code_Monitoring2025.gs
-        const URL_MONITORING_2025 = "https://script.google.com/macros/s/AKfycbzCv9NgNLWidYTH4DAsOHLP7dyg4XuNdOXsbhJ8TBR0nLT0zJGvWPmtrLdEslMklKxSOw/exec";
-
         const URL_BELUM_MONITORING_MANDIRI = "https://script.google.com/macros/s/AKfycbw0TtX3tj3urL7pw_Im5ZCKb4tBxR7ExSMigDzGfs_spBPqnzgMRT3o-0hA3AZ5B0oc/exec";
 
-        // GANTI URL DI BAWAH INI dengan URL Web App hasil Deploy dari Google Apps
-        // Script "Device Akses" (script terpisah, lihat file Code_DeviceAkses_WebApp.gs
-        // yang disertakan). Backend ini mencatat setiap klik "Mulai Akses" ke Spreadsheet
-        // ("Brand", "Model", "NamaPerangkat", "WaktuAkses") lalu menampilkannya di sini.
-        const URL_DEVICE_AKSES = "https://script.google.com/macros/s/AKfycbxic0tMT6wGSAg7nujOhhn3XbFemZIAXY7JZRO_-97NLfkoeTGbolSaqOh9IUnV27U4cQ/exec";
+        // ▼ URL Web App GS untuk STATUS ANGGOTA STAF (data bersama semua user).
+        // Isi dengan URL hasil Deploy dari Code_StatusAnggotaStaf.gs.
+        // Selama belum diisi, data hanya disimpan di browser ini saja.
+        const URL_STATUS_ANGGOTA_STAF = "https://script.google.com/macros/s/AKfycbxjU9DNDJCVAUnhZ1ow74p-DPAvAHAzyOAV3T8fJ70pc69GGYl6Ita_SjJ4mIBJvzying/exec";
 
-        // GANTI URL DI BAWAH INI dengan URL Web App hasil Deploy dari Google Apps
-        // Script "Validasi Data Anggota" (spreadsheet berisi daftar anggota per staf
-        // beserta kolom Keterangan). Endpoint ini harus mendukung:
-        //   GET  ?action=getValidasiAnggota           -> { status, data: [...] }
-        //   POST { action: "updateKeterangan", id, keterangan }
-        const URL_VALIDASI_ANGGOTA = "https://script.google.com/macros/s/AKfycbwVL2scOcgjzeyb1GQrXkMCSeui_bN5PJNkEim8ajBhKnG0nftu2puDC7kV7IZpnUGo/exec";
 
         const PASSWORD_ADMIN = "mztxa2026";
         let statusAdminTerverifikasi = false;
@@ -2710,313 +2701,11 @@
             alert("Membuka Arsip Progres Cabang Bulan: " + bulan);
         }
 
-        // =========================================================================
-        // FITUR: DEVICE AKSES — deteksi & catat perangkat setiap klik "Mulai Akses"
-        // =========================================================================
-
-        // Daftar pencocokan brand berdasarkan string model/UA
-        const _BRAND_MAP_PERANGKAT = [
-            { key: /SM-|Samsung|Galaxy/i, name: 'Samsung' },
-            { key: /Redmi|Xiaomi|Mi\s|POCO/i, name: 'Xiaomi' },
-            { key: /OPPO|CPH/i, name: 'OPPO' },
-            { key: /Vivo|^V\d{4}/i, name: 'Vivo' },
-            { key: /Realme|RMX/i, name: 'Realme' },
-            { key: /Infinix/i, name: 'Infinix' },
-            { key: /Tecno/i, name: 'Tecno' },
-            { key: /Itel/i, name: 'Itel' },
-            { key: /Advan/i, name: 'Advan' },
-            { key: /Evercoss/i, name: 'Evercoss' },
-            { key: /Asus|ASUS/i, name: 'Asus' },
-            { key: /Huawei/i, name: 'Huawei' },
-            { key: /Honor/i, name: 'Honor' },
-            { key: /Lenovo/i, name: 'Lenovo' },
-            { key: /Nokia/i, name: 'Nokia' },
-            { key: /Sony/i, name: 'Sony' },
-            { key: /Motorola|moto/i, name: 'Motorola' },
-            { key: /OnePlus/i, name: 'OnePlus' },
-            { key: /Pixel|Google/i, name: 'Google' },
-            { key: /SHARP/i, name: 'Sharp' },
-        ];
-
-        function _cariBrandDariString(raw) {
-            const found = _BRAND_MAP_PERANGKAT.find(b => b.key.test(raw));
-            return found ? found.name : null;
-        }
-
-        // Deteksi Brand, Model/Tipe, dan Nama Perangkat.
-        // Browser Chrome/Edge/Samsung Internet versi baru "menyamarkan" User-Agent
-        // demi privasi (model asli diganti kode generik seperti "K"). Untuk itu kita
-        // utamakan User-Agent Client Hints (navigator.userAgentData) yang masih bisa
-        // memberi model asli; jika tidak tersedia (mis. Safari/iOS), baru fallback
-        // ke parsing string User-Agent biasa.
-        async function _deteksiPerangkat() {
-            // 1) Coba lewat User-Agent Client Hints (Chromium-based browser di Android)
-            if (navigator.userAgentData && navigator.userAgentData.getHighEntropyValues) {
-                try {
-                    const hints = await navigator.userAgentData.getHighEntropyValues(['model', 'platform', 'platformVersion']);
-                    const rawModel = (hints.model || '').trim();
-                    if (rawModel) {
-                        const brand = _cariBrandDariString(rawModel) || (navigator.userAgentData.mobile ? 'Android' : (hints.platform || 'Tidak Diketahui'));
-                        return { brand, model: rawModel, namaPerangkat: rawModel };
-                    }
-                } catch (e) { /* lanjut ke fallback di bawah */ }
-            }
-
-            // 2) Fallback: parsing string User-Agent klasik
-            const ua = navigator.userAgent || '';
-            let brand = 'Tidak Diketahui';
-            let model = '-';
-            let namaPerangkat = '-';
-
-            if (/iPhone/i.test(ua)) {
-                brand = 'Apple';
-                model = 'iPhone';
-                namaPerangkat = 'iPhone';
-            } else if (/iPad/i.test(ua)) {
-                brand = 'Apple';
-                model = 'iPad';
-                namaPerangkat = 'iPad';
-            } else if (/Macintosh/i.test(ua)) {
-                brand = 'Apple';
-                model = 'Mac';
-                namaPerangkat = 'MacBook / iMac';
-            } else if (/Android/i.test(ua)) {
-                // Ambil string model dari pola "Android x.x; MODEL Build/..." atau "Android x.x; MODEL)"
-                const m = ua.match(/Android\s[\d.]+;\s*([^;)]+?)\s*(?:Build\/[^)]*)?\)/i);
-                let raw = m && m[1] ? m[1].trim() : '';
-                raw = raw.replace(/^wv;?\s*/i, '').trim();
-
-                // "K" / "K Build" adalah placeholder generik dari User-Agent Reduction Chrome,
-                // bukan nama perangkat asli — anggap sebagai tidak diketahui.
-                const isPlaceholder = !raw || /^K$/i.test(raw);
-
-                if (!isPlaceholder) {
-                    namaPerangkat = raw;
-                    brand = _cariBrandDariString(raw) || (raw.split(' ')[0] || 'Android');
-                    model = raw;
-                } else {
-                    brand = 'Android (tersamarkan)';
-                    model = 'Tidak terdeteksi';
-                    namaPerangkat = 'Tidak terdeteksi (privasi browser)';
-                }
-            } else if (/Windows/i.test(ua)) {
-                brand = 'Windows PC';
-                model = /Windows NT 10/i.test(ua) ? 'Windows 10 / 11' : 'Windows';
-                namaPerangkat = 'Komputer Windows';
-            } else if (/Linux/i.test(ua)) {
-                brand = 'Linux';
-                model = 'Linux PC';
-                namaPerangkat = 'Komputer Linux';
-            }
-
-            return { brand, model, namaPerangkat };
-        }
-
-        // Peta tabId -> nama menu/submenu yang enak dibaca, dipakai untuk mencatat
-        // "menu apa saja yang diakses" oleh sebuah perangkat.
-        const MENU_LABEL_MAP = {
-            'progres-kemarin': '📑 Progres Hari Kemarin',
-            'ranking': '🏆 Ranking',
-            'db-anggota-par': 'Data Anggota Par',
-            'db-statistik-staf': 'Statistik Par Per Staf',
-            'db-progres-cabang': 'Progres Cabang',
-            'db-Capaian-staf': 'Capaian Staf',
-            'db-laporan-harian': 'Isi Laporan Harian',
-            'db-monitoring-staf': 'Monitoring 2026',
-            'db-monitoring-2025': 'Monitoring 2025',
-            'db-validasi-anggota': 'Validasi Data Anggota',
-            'mis-progres': 'Update Progres Kemarin',
-            'mis-ranking': 'Update Ranking',
-            'mis-info': 'Update Information',
-            'mis-belum-monitoring': 'Data Belum Dimonitoring',
-            'mis-device-akses': 'Device Akses',
-        };
-
-        // ID unik per sesi (dibuat ulang setiap kali user klik "Mulai Akses"), dipakai
-        // backend untuk mencocokkan baris log device dengan catatan menu yang diakses.
-        let _deviceSessionId = null;
-        let _menuDiaksesSesiIni = new Set();
-
-        // Deteksi lokasi (kota/alamat + koordinat) berdasarkan alamat IP user.
-        // Tidak butuh izin browser, tapi akurasinya hanya sampai level kota.
-        async function _deteksiLokasiIP() {
-            try {
-                const ctrl = new AbortController();
-                const timeout = setTimeout(() => ctrl.abort(), 4000); // jangan sampai macet lama
-                const res = await fetch("https://ipwho.is/", { signal: ctrl.signal });
-                clearTimeout(timeout);
-                const j = await res.json();
-
-                if (!j || j.success === false) return null;
-
-                const bagianAlamat = [j.city, j.region, j.country].filter(Boolean);
-                return {
-                    lokasi: bagianAlamat.join(', ') || '-',
-                    latitude: j.latitude || '',
-                    longitude: j.longitude || '',
-                    ip: j.ip || ''
-                };
-            } catch (e) {
-                return null; // gagal deteksi (timeout/offline/API down) -> lanjut tanpa lokasi
-            }
-        }
-
-        // Kirim catatan akses ke Spreadsheet (non-blocking, tidak mengganggu alur login)
-        async function catatDeviceAkses() {
-            try {
-                const { brand, model, namaPerangkat } = await _deteksiPerangkat();
-                _deviceSessionId = Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8);
-                _menuDiaksesSesiIni = new Set();
-
-                const lokasi = await _deteksiLokasiIP(); // { lokasi, latitude, longitude, ip } atau null
-
-                const payload = {
-                    waktu: new Date().toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' }),
-                    brand: brand,
-                    model: model,
-                    namaPerangkat: namaPerangkat,
-                    sessionId: _deviceSessionId,
-                    lokasi: lokasi ? lokasi.lokasi : '-',
-                    latitude: lokasi ? lokasi.latitude : '',
-                    longitude: lokasi ? lokasi.longitude : '',
-                    ip: lokasi ? lokasi.ip : ''
-                };
-                fetch(URL_DEVICE_AKSES, {
-                    method: "POST", mode: "cors",
-                    headers: { "Content-Type": "text/plain;charset=utf-8" },
-                    body: JSON.stringify({ action: "catatDevice", data: payload })
-                }).catch(() => { /* gagal kirim tidak menghalangi user masuk sistem */ });
-            } catch (e) { /* abaikan jika deteksi gagal */ }
-        }
-
-        // Catat menu/submenu yang dibuka oleh perangkat pada sesi berjalan (non-blocking).
-        // Dipanggil setiap kali user pindah tab lewat gantiTab().
-        function catatMenuDiakses(tabId) {
-            if (!_deviceSessionId) return; // belum ada sesi tercatat (belum klik "Mulai Akses")
-
-            const label = MENU_LABEL_MAP[tabId] || tabId;
-            if (_menuDiaksesSesiIni.has(label)) return; // sudah tercatat, hindari kirim berulang
-            _menuDiaksesSesiIni.add(label);
-
-            fetch(URL_DEVICE_AKSES, {
-                method: "POST", mode: "cors",
-                headers: { "Content-Type": "text/plain;charset=utf-8" },
-                body: JSON.stringify({
-                    action: "catatMenuAkses",
-                    data: { sessionId: _deviceSessionId, menu: label }
-                })
-            }).catch(() => { /* abaikan jika gagal kirim */ });
-        }
-
-        let _dataDeviceAksesCache = [];
-
-        // Ambil seluruh log Device Akses dari Spreadsheet dan render ke tabel
-        function sinkronDeviceAkses(btnEl) {
-            const btn = btnEl;
-            const htmlAsli = btn ? btn.innerHTML : '';
-            if (btn) {
-                btn.disabled = true;
-                btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Memuat...';
-            }
-
-            fetch(URL_DEVICE_AKSES + "?action=ambilDeviceAkses", { method: "GET", mode: "cors" })
-            .then(r => r.json())
-            .then(json => {
-                if (json.status === "success" && Array.isArray(json.data)) {
-                    _dataDeviceAksesCache = json.data.slice().reverse(); // terbaru di atas
-                    localStorage.setItem('cache_device_akses', JSON.stringify(_dataDeviceAksesCache));
-                } else {
-                    const cached = localStorage.getItem('cache_device_akses');
-                    _dataDeviceAksesCache = cached ? JSON.parse(cached) : [];
-                }
-                renderTabelDeviceAkses(_dataDeviceAksesCache);
-            })
-            .catch(() => {
-                const cached = localStorage.getItem('cache_device_akses');
-                _dataDeviceAksesCache = cached ? JSON.parse(cached) : [];
-                renderTabelDeviceAkses(_dataDeviceAksesCache);
-                if (!cached) alert("⚠️ Gagal terhubung ke server dan belum ada data cache lokal.");
-            })
-            .finally(() => {
-                if (btn) {
-                    btn.disabled = false;
-                    btn.innerHTML = htmlAsli;
-                }
-            });
-        }
-
-        function renderTabelDeviceAkses(list) {
-            const tbody = document.getElementById('tbody-device-akses');
-            if (!tbody) return;
-
-            if (!list || list.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="7" class="text-center py-8 text-slate-500 italic">Belum ada data perangkat yang tercatat.</td></tr>';
-                return;
-            }
-
-            tbody.innerHTML = list.map((item, i) => `
-                <tr class="hover:bg-slate-900/40 transition-colors">
-                    <td class="py-3 px-4 text-center text-slate-500">${i + 1}</td>
-                    <td class="py-3 px-4">${item.waktu || '-'}</td>
-                    <td class="py-3 px-4 font-medium text-slate-200">${item.brand || '-'}</td>
-                    <td class="py-3 px-4">${item.model || '-'}</td>
-                    <td class="py-3 px-4">${item.namaPerangkat || '-'}</td>
-                    <td class="py-3 px-4 whitespace-normal">${_renderLokasi(item)}</td>
-                    <td class="py-3 px-4 whitespace-normal max-w-xs">${_renderBadgeMenuDiakses(item.menuDiakses)}</td>
-                </tr>
-            `).join('');
-        }
-
-        // Tampilkan nama kota/alamat, dengan link ke Google Maps jika ada koordinat.
-        function _renderLokasi(item) {
-            const nama = (item.lokasi && String(item.lokasi).trim() && item.lokasi !== '-')
-                ? item.lokasi : null;
-
-            if (!nama) return '<span class="text-slate-500 italic">-</span>';
-
-            if (item.latitude && item.longitude) {
-                const mapsUrl = `https://www.google.com/maps?q=${item.latitude},${item.longitude}`;
-                return `<a href="${mapsUrl}" target="_blank" rel="noopener" class="text-emerald-400 hover:text-emerald-300 underline decoration-dotted">${nama}</a>`;
-            }
-            return nama;
-        }
-
-        // Ubah string "Menu A, Menu B" dari sheet menjadi badge-badge kecil.
-        function _renderBadgeMenuDiakses(menuDiakses) {
-            if (!menuDiakses || !String(menuDiakses).trim()) {
-                return '<span class="text-slate-500 italic">-</span>';
-            }
-            const daftar = String(menuDiakses).split(',').map(m => m.trim()).filter(Boolean);
-            return daftar.map(m => `<span class="inline-block bg-cyan-500/10 text-cyan-300 border border-cyan-500/20 rounded-full px-2.5 py-0.5 text-[11px] mr-1 mb-1">${m}</span>`).join('');
-        }
-
-        function cariDeviceAkses() {
-            const inputEl = document.getElementById('cari-device-akses');
-            const q = (inputEl && inputEl.value ? inputEl.value : '').toLowerCase().trim();
-
-            if (!q) {
-                renderTabelDeviceAkses(_dataDeviceAksesCache);
-                return;
-            }
-
-            const hasil = _dataDeviceAksesCache.filter(item =>
-                (item.brand || '').toLowerCase().includes(q) ||
-                (item.model || '').toLowerCase().includes(q) ||
-                (item.namaPerangkat || '').toLowerCase().includes(q) ||
-                (item.menuDiakses || '').toLowerCase().includes(q) ||
-                (item.lokasi || '').toLowerCase().includes(q)
-            );
-            renderTabelDeviceAkses(hasil);
-        }
-
         function bukaMenuUtama(btnEl) {
             const btn = btnEl || document.getElementById('btn-mulai-akses');
 
             // Efek suara saat tombol Mulai Akses diklik
             playClickSound();
-
-            // Catat data perangkat (brand, model/tipe, nama perangkat) ke Device Akses
-            catatDeviceAkses();
 
             // Tampilkan efek loading pada tombol
             btn.disabled = true;
@@ -3174,8 +2863,6 @@
         }
 
         function gantiTab(tabId) {
-            catatMenuDiakses(tabId);
-
             const contents = document.querySelectorAll('.tab-content');
             contents.forEach(content => content.classList.add('hidden'));
 
@@ -3208,28 +2895,19 @@
                 muatMonitoringByStaf();
             }
 
-            if (tabId === 'db-monitoring-2025') {
-                muatMonitoring2025();
+            if (tabId === 'db-status-anggota-staf') {
+                muatStatusAnggotaStaf();
             }
 
-            if (tabId === 'db-validasi-anggota') {
-                document.getElementById('validasi-anggota-view-tabel').classList.add('hidden');
-                document.getElementById('validasi-anggota-view-staf').classList.remove('hidden');
-                stafAktifValidasiAnggota = null;
-                sinkronValidasiAnggota(null);
+            if (tabId === 'mis-update-status-anggota') {
+                pilihOpsiUpdateStatus(modeUpdateStatusAnggota);
+                siapkanHalamanUpdateStatusAnggota();
             }
 
             // Sinkron data MIS dari server setiap kali tab MIS dibuka
             if (tabId === 'mis-progres')  { muatProgresDariServer(); }
             if (tabId === 'mis-ranking')  { muatRankingDariServer(); }
             if (tabId === 'mis-info')     { muatInformasiDariServer(); }
-            if (tabId === 'mis-belum-monitoring') {
-                sinkronBelumMonitoring(null, stafFilterTargetBelumMonitoring);
-                stafFilterTargetBelumMonitoring = null;
-            }
-            if (tabId === 'mis-device-akses') {
-                sinkronDeviceAkses(null);
-            }
 
             if (sidebarTerbuka && window.innerWidth < 768) toggleSidebar();
         }
@@ -3784,400 +3462,12 @@
 
 
         // =========================================================================
-        // FITUR MANDIRI: SUB MENU MONITORING 2025
-        // Data 100% dari Google Spreadsheet/GS sendiri (URL_MONITORING_2025),
-        // TIDAK mengambil data dari submenu lain. Satu request berisi:
-        //   rekap  : [{ namaStaf, jumlahAnggota, sisaMonitoring }]
-        //   detail : [{ id, noPinjaman, namaAnggota, kodeCenter, tanggalCair, namaStaf }]
-        // =========================================================================
-        let dataRekapMonitoring2025 = [];
-        let dataDetailMonitoring2025 = [];
-        let dataModalMonitoring2025 = [];
-
-        function _urlMonitoring2025Valid() {
-            return URL_MONITORING_2025 && !URL_MONITORING_2025.includes("GANTI_DENGAN_URL_DEPLOY_ANDA");
-        }
-
-        function _normNamaStaf2025(v) {
-            return String(v || '').trim().toLowerCase().replace(/\s+/g, ' ');
-        }
-
-        function ambilDataMonitoring2025() {
-            if (!_urlMonitoring2025Valid()) {
-                return Promise.reject(new Error("URL_MONITORING_2025 belum diisi di dalam script."));
-            }
-            return fetch(`${URL_MONITORING_2025}?action=getMonitoring2025`, { method: "GET", mode: "cors" })
-                .then(response => response.json())
-                .then(result => {
-                    if (result.status !== "success") throw new Error(result.message || "Gagal memuat data.");
-                    dataRekapMonitoring2025 = result.rekap || [];
-                    dataDetailMonitoring2025 = result.detail || [];
-                    return result;
-                });
-        }
-
-        function muatMonitoring2025() {
-            const container = document.getElementById('container-monitoring-2025');
-
-            if (!_urlMonitoring2025Valid()) {
-                container.innerHTML = `<p class="text-amber-400 italic text-sm col-span-full text-center py-8">URL_MONITORING_2025 belum diisi di dalam script (hubungi admin/developer).</p>`;
-                return;
-            }
-
-            container.innerHTML = `<p class="text-slate-400 italic text-sm col-span-full text-center py-4"><i class="fas fa-spinner fa-spin mr-2"></i>Menghubungkan ke server cloud...</p>`;
-
-            ambilDataMonitoring2025()
-                .then(() => tampilkanMonitoring2025())
-                .catch(error => {
-                    console.error("Koneksi Error Monitoring 2025:", error);
-                    container.innerHTML = `<p class="text-rose-400 italic text-sm col-span-full text-center py-4">Gagal memuat data Monitoring 2025: ${error.message || 'Terjadi kesalahan koneksi.'}</p>`;
-                });
-        }
-
-        function tampilkanMonitoring2025() {
-            const container = document.getElementById('container-monitoring-2025');
-            let htmlCard = "";
-            let grandTotal = 0;
-
-            const rekapByStaf = {};
-            dataRekapMonitoring2025.forEach(item => {
-                const key = _normNamaStaf2025(item.namaStaf);
-                if (key) rekapByStaf[key] = item;
-            });
-
-            listStaf.forEach(staf => {
-                const key = _normNamaStaf2025(staf);
-                const rekap = rekapByStaf[key] || {};
-
-                const jumlahAnggota = Number(rekap.jumlahAnggota) || 0;
-                const totalTunggakan = Number(rekap.sisaMonitoring) || 0;
-                const maksimalMonitoringTertunggak = Math.ceil(jumlahAnggota * 0.05);
-
-                grandTotal += totalTunggakan;
-
-                htmlCard += `
-                    <div class="bg-slate-950/60 border border-slate-800 hover:border-amber-500/40 p-4 rounded-2xl shadow-md transition-all">
-                        <div class="flex items-center gap-3 mb-3 border-b border-slate-800/60 pb-3">
-                            <div class="w-9 h-9 rounded-xl bg-indigo-600/20 text-indigo-400 flex items-center justify-center">
-                                <i class="fas fa-user text-sm"></i>
-                            </div>
-                            <h3 class="font-bold text-slate-100 text-sm truncate">${staf}</h3>
-                        </div>
-
-                        <div class="space-y-2">
-                            <div class="flex justify-between items-center bg-slate-900/40 p-2.5 rounded-xl border border-slate-800/50">
-                                <span class="text-xs text-slate-400 font-medium">Jumlah Anggota:</span>
-                                <span class="font-mono font-bold text-slate-200 bg-slate-800/70 px-2 py-1 rounded border border-slate-700 text-xs">${jumlahAnggota.toLocaleString('id-ID')}</span>
-                            </div>
-
-                            <div class="flex justify-between items-center bg-indigo-500/5 p-2.5 rounded-xl border border-indigo-500/15">
-                                <span class="text-xs text-slate-400 font-medium">Maksimal Monitoring yang Tertunggak:</span>
-                                <span class="font-mono font-bold text-indigo-400 bg-indigo-500/10 px-2 py-1 rounded border border-indigo-500/20 text-xs">${maksimalMonitoringTertunggak.toLocaleString('id-ID')}</span>
-                            </div>
-
-                            <div class="flex justify-between items-center bg-slate-900/40 p-2.5 rounded-xl border border-slate-800/50">
-                                <span class="text-xs text-slate-400 font-medium">Total Tunggakan Monitoring:</span>
-                                <span class="font-mono font-bold text-amber-400 bg-amber-500/10 px-2 py-1 rounded border border-amber-500/20 text-xs">${totalTunggakan}</span>
-                            </div>
-                        </div>
-
-                        <button onclick="bukaModalMonitoring2025(this.dataset.staf)" data-staf="${String(staf).replace(/"/g, '&quot;')}" class="w-full mt-2.5 flex items-center justify-center gap-1.5 text-[11px] font-semibold text-rose-400 hover:text-rose-300 bg-rose-500/10 hover:bg-rose-500/15 border border-rose-500/20 py-2 rounded-lg cursor-pointer transition-all">
-                            <i class="fas fa-eye"></i> Lihat Data Belum Dimonitoring
-                        </button>
-                    </div>
-                `;
-            });
-
-            container.innerHTML = htmlCard || `<p class="text-slate-500 italic text-sm col-span-full text-center py-8">Belum ada data staf.</p>`;
-
-            document.getElementById('angka-total-monitoring-2025').textContent = grandTotal.toLocaleString('id-ID');
-            document.getElementById('total-keseluruhan-monitoring-2025').classList.remove('hidden');
-        }
-
-        function bukaModalMonitoring2025(namaStaf) {
-            const modal = document.getElementById('modal-monitoring-2025');
-            const kolomCari = document.getElementById('cari-modal-monitoring-2025');
-
-            document.getElementById('modal-monitoring-2025-judul').textContent = `Belum Dimonitoring 2025 — ${namaStaf}`;
-            if (kolomCari) kolomCari.value = '';
-
-            const key = _normNamaStaf2025(namaStaf);
-            dataModalMonitoring2025 = dataDetailMonitoring2025.filter(item => _normNamaStaf2025(item.namaStaf) === key);
-            renderModalMonitoring2025(dataModalMonitoring2025);
-
-            modal.classList.remove('hidden');
-            document.body.style.overflow = 'hidden';
-        }
-
-        function renderModalMonitoring2025(list) {
-            const body = document.getElementById('modal-monitoring-2025-body');
-
-            if (!list || list.length === 0) {
-                body.innerHTML = `<p class="text-slate-500 italic text-sm text-center py-8">🎉 Tidak ada data belum dimonitoring untuk staf ini.</p>`;
-                return;
-            }
-
-            let html = `<p class="text-xs text-slate-400 mb-3">${list.length} anggota belum dimonitoring:</p><div class="space-y-2">`;
-            list.forEach((item, idx) => {
-                html += `
-                    <div class="bg-slate-950/60 border border-slate-800 rounded-xl p-3">
-                        <div class="flex items-start justify-between gap-2 mb-1.5">
-                            <span class="font-bold text-slate-100 text-sm">${idx + 1}. ${item.namaAnggota || "-"}</span>
-                            <span class="bg-slate-800 px-2 py-0.5 rounded text-indigo-400 font-mono font-bold text-[11px] shrink-0">${item.kodeCenter || "-"}</span>
-                        </div>
-                        <div class="grid grid-cols-2 gap-x-3 gap-y-1 text-[11px] text-slate-400">
-                            <div>Id: <span class="text-slate-300 font-mono">${item.id || "-"}</span></div>
-                            <div>No Pinjaman: <span class="text-slate-300 font-mono">${item.noPinjaman || "-"}</span></div>
-                            <div class="col-span-2">Tanggal Cair: <span class="text-slate-300">${formatTglCairBelumMonitoring(item.tanggalCair)}</span></div>
-                        </div>
-                    </div>`;
-            });
-            html += `</div>`;
-            body.innerHTML = html;
-        }
-
-        function cariModalMonitoring2025() {
-            const keyword = document.getElementById('cari-modal-monitoring-2025').value.toLowerCase().trim();
-            const hasil = dataModalMonitoring2025.filter(item =>
-                String(item.namaAnggota ?? "").toLowerCase().includes(keyword) ||
-                String(item.id ?? "").toLowerCase().includes(keyword) ||
-                String(item.noPinjaman ?? "").toLowerCase().includes(keyword) ||
-                String(item.kodeCenter ?? "").toLowerCase().includes(keyword)
-            );
-            if (hasil.length === 0) {
-                document.getElementById('modal-monitoring-2025-body').innerHTML =
-                    `<p class="text-slate-500 italic text-sm text-center py-8">Data tidak ditemukan.</p>`;
-                return;
-            }
-            renderModalMonitoring2025(hasil);
-        }
-
-        function tutupModalMonitoring2025(event) {
-            if (event && event.target !== document.getElementById('modal-monitoring-2025')) return;
-            document.getElementById('modal-monitoring-2025').classList.add('hidden');
-            document.body.style.overflow = '';
-        }
-
-        // =========================================================================
-        // FITUR MANDIRI: SUB MENU VALIDASI DATA ANGGOTA
-        // Tampilan 1: list nama staf (dari listStaf). Klik satu staf -> Tampilan 2:
-        // tabel anggota staf tsb dengan dropdown Keterangan (Ketemu/Tidak Ketemu)
-        // yang langsung menyimpan perubahan ke Google Sheets lewat URL_VALIDASI_ANGGOTA.
-        // =========================================================================
-        let databaseValidasiAnggota = [];
-        let stafAktifValidasiAnggota = null;
-
-        function sinkronValidasiAnggota(btn) {
-            const containerStaf = document.getElementById('container-validasi-anggota-staf');
-
-            if (!URL_VALIDASI_ANGGOTA || URL_VALIDASI_ANGGOTA.includes("GANTI_DENGAN_URL_DEPLOY_ANDA")) {
-                containerStaf.innerHTML = `<p class="text-amber-400 italic text-sm col-span-full text-center py-8">URL_VALIDASI_ANGGOTA belum diisi di dalam script (hubungi admin/developer).</p>`;
-                return;
-            }
-
-            if (btn) {
-                btn.disabled = true;
-                btn.innerHTML = `<i class="fas fa-sync-alt animate-spin mr-2"></i> Menyinkronkan...`;
-            }
-            containerStaf.innerHTML = `<p class="text-slate-400 italic text-sm col-span-full text-center py-4"><i class="fas fa-spinner fa-spin mr-2"></i>Menghubungkan ke server cloud...</p>`;
-
-            fetch(`${URL_VALIDASI_ANGGOTA}?action=getValidasiAnggota`, { method: "GET", mode: "cors" })
-                .then(response => response.json())
-                .then(result => {
-                    if (btn) {
-                        btn.disabled = false;
-                        btn.innerHTML = `<i class="fas fa-sync-alt"></i> Sinkron Server`;
-                    }
-                    if (result.status === "success") {
-                        databaseValidasiAnggota = result.data || [];
-                        tampilkanListStafValidasi();
-                    } else {
-                        throw new Error(result.message || "Gagal memuat data.");
-                    }
-                })
-                .catch(error => {
-                    if (btn) {
-                        btn.disabled = false;
-                        btn.innerHTML = `<i class="fas fa-sync-alt"></i> Sinkron Server`;
-                    }
-                    console.error("Error:", error);
-                    containerStaf.innerHTML = `<p class="text-rose-400 italic text-sm col-span-full text-center py-8">Gagal memuat data dari server.</p>`;
-                });
-        }
-
-        // Tampilkan card per nama staf (dari listStaf yang sudah ada di sistem),
-        // beserta jumlah anggota yang belum divalidasi sebagai info cepat.
-        function tampilkanListStafValidasi() {
-            const containerStaf = document.getElementById('container-validasi-anggota-staf');
-            let html = "";
-
-            listStaf.forEach(staf => {
-                const dataStaf = databaseValidasiAnggota.filter(item => String(item.namaStaf ?? "").toLowerCase() === staf.toLowerCase());
-                const belumDivalidasi = dataStaf.filter(item => (item.keterangan || "belum").toLowerCase() === "belum").length;
-
-                html += `
-                    <button onclick="bukaTabelValidasiAnggota('${staf}')" class="text-left cursor-pointer bg-slate-950/60 border border-slate-800 hover:border-indigo-500/40 p-4 rounded-2xl shadow-md transition-all">
-                        <div class="flex items-center gap-3 mb-3 border-b border-slate-800/60 pb-3">
-                            <div class="w-9 h-9 rounded-xl bg-indigo-600/20 text-indigo-400 flex items-center justify-center">
-                                <i class="fas fa-user text-sm"></i>
-                            </div>
-                            <h3 class="font-bold text-slate-100 text-sm truncate">${staf}</h3>
-                        </div>
-                        <div class="flex justify-between items-center bg-slate-900/40 p-2.5 rounded-xl border border-slate-800/50">
-                            <span class="text-xs text-slate-400 font-medium">Total Anggota:</span>
-                            <span class="font-mono font-bold text-slate-200 text-xs">${dataStaf.length}</span>
-                        </div>
-                        ${belumDivalidasi > 0 ? `<p class="text-[11px] text-amber-400 font-semibold mt-2"><i class="fas fa-exclamation-circle mr-1"></i>${belumDivalidasi} belum divalidasi</p>` : `<p class="text-[11px] text-emerald-400 font-semibold mt-2"><i class="fas fa-check-circle mr-1"></i>Semua sudah divalidasi</p>`}
-                    </button>`;
-            });
-
-            containerStaf.innerHTML = html || `<p class="text-slate-500 italic text-sm col-span-full text-center py-8">Belum ada data staf.</p>`;
-        }
-
-        // Buka tampilan tabel untuk satu staf yang diklik
-        function bukaTabelValidasiAnggota(namaStaf) {
-            stafAktifValidasiAnggota = namaStaf;
-
-            document.getElementById('validasi-anggota-view-staf').classList.add('hidden');
-            document.getElementById('validasi-anggota-view-tabel').classList.remove('hidden');
-            document.getElementById('judul-staf-validasi-anggota').textContent = `Data Anggota — ${namaStaf}`;
-
-            const kolomCari = document.getElementById('cari-validasi-anggota');
-            if (kolomCari) kolomCari.value = "";
-
-            const dataStaf = databaseValidasiAnggota.filter(item => String(item.namaStaf ?? "").toLowerCase() === namaStaf.toLowerCase());
-            tampilkanTabelValidasiAnggota(dataStaf);
-        }
-
-        function kembaliKeListStafValidasi() {
-            stafAktifValidasiAnggota = null;
-            document.getElementById('validasi-anggota-view-tabel').classList.add('hidden');
-            document.getElementById('validasi-anggota-view-staf').classList.remove('hidden');
-            tampilkanListStafValidasi();
-        }
-
-        function tampilkanTabelValidasiAnggota(dataArray) {
-            const tbody = document.getElementById('tbody-validasi-anggota');
-            if (!dataArray || dataArray.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="8" class="text-center py-8 text-slate-500 italic">Tidak ada data anggota untuk staf ini.</td></tr>`;
-                return;
-            }
-
-            let html = "";
-            dataArray.forEach((item, idx) => {
-                const ket = (item.keterangan || "belum").toLowerCase();
-                const hari = item.hari || "Selasa"; // Default value jika kosong
-                
-                html += `
-                    <tr class="hover:bg-slate-900/50 transition-colors border-b border-slate-900/40" data-id="${item.id ?? ""}">
-                        <td class="py-3 px-4 text-center text-slate-500">${idx + 1}</td>
-                        <td class="py-3 px-4"><span class="bg-slate-800 px-2 py-0.5 rounded text-indigo-400 font-mono font-bold">${item.kodeCenter ?? "-"}</span></td>
-                        <td class="py-3 px-4 font-mono">${item.id ?? "-"}</td>
-                        <td class="py-3 px-4 font-semibold text-slate-200">${item.namaAnggota ?? "-"}</td>
-                        <td class="py-3 px-4 text-slate-300">${item.kondisiCenter ?? "-"}</td>
-                        <td class="py-3 px-4">
-                            <select onchange="updateHariValidasi('${item.id ?? ""}', this.value, this)" class="bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-slate-100 focus:outline-none focus:border-indigo-500 cursor-pointer">
-                                <option value="">-- Pilih Hari --</option>
-                                <option value="Senin" ${hari === "Senin" ? "selected" : ""}>Senin</option>
-                                <option value="Selasa" ${hari === "Selasa" ? "selected" : ""}>Selasa</option>
-                                <option value="Rabu" ${hari === "Rabu" ? "selected" : ""}>Rabu</option>
-                                <option value="Kamis" ${hari === "Kamis" ? "selected" : ""}>Kamis</option>
-                                <option value="Jumat" ${hari === "Jumat" ? "selected" : ""}>Jumat</option>
-                                <option value="Sabtu" ${hari === "Sabtu" ? "selected" : ""}>Sabtu</option>
-                                <option value="Minggu" ${hari === "Minggu" ? "selected" : ""}>Minggu</option>
-                            </select>
-                        </td>
-                        <td class="py-3 px-4">
-                            <select onchange="updateKeteranganValidasi('${item.id ?? ""}', this.value, this)" class="bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-slate-100 focus:outline-none focus:border-indigo-500 cursor-pointer">
-                                <option value="belum" ${ket === "belum" ? "selected" : ""}>-- Belum --</option>
-                                <option value="ketemu" ${ket === "ketemu" ? "selected" : ""}>✓ Ketemu</option>
-                                <option value="tidak_ketemu" ${ket === "tidak_ketemu" ? "selected" : ""}>✗ Tidak Ketemu</option>
-                            </select>
-                        </td>
-                    </tr>`;
-            });
-            tbody.innerHTML = html;
-        }
-
-        function cariValidasiAnggota() {
-            const keyword = document.getElementById('cari-validasi-anggota').value.toLowerCase().trim();
-            const dataStaf = databaseValidasiAnggota.filter(item => String(item.namaStaf ?? "").toLowerCase() === String(stafAktifValidasiAnggota ?? "").toLowerCase());
-            const hasilFilter = dataStaf.filter(item => {
-                return String(item.namaAnggota ?? "").toLowerCase().includes(keyword) ||
-                       String(item.id ?? "").toLowerCase().includes(keyword) ||
-                       String(item.kodeCenter ?? "").toLowerCase().includes(keyword) ||
-                       String(item.hari ?? "").toLowerCase().includes(keyword) ||
-                       String(item.keterangan ?? "").toLowerCase().includes(keyword);
-            });
-            tampilkanTabelValidasiAnggota(hasilFilter);
-        }
-
-        function updateKeteranganValidasi(id, keterangan, selectEl) {
-            if (selectEl) selectEl.disabled = true;
-
-            // Update cache lokal dulu supaya UI langsung responsif
-            const idx = databaseValidasiAnggota.findIndex(item => String(item.id) === String(id));
-            if (idx !== -1) databaseValidasiAnggota[idx].keterangan = keterangan;
-
-            fetch(URL_VALIDASI_ANGGOTA, {
-                method: "POST", mode: "cors",
-                headers: { "Content-Type": "text/plain;charset=utf-8" },
-                body: JSON.stringify({ action: "updateKeterangan", data: { id, keterangan } })
-            })
-            .then(r => r.json())
-            .then(result => {
-                if (selectEl) selectEl.disabled = false;
-                if (result.status !== "success") {
-                    console.warn("Gagal simpan keterangan di server:", result.message);
-                    alert("Gagal menyimpan perubahan ke server: " + result.message);
-                } else {
-                    console.log("✅ Keterangan berhasil diupdate:", keterangan);
-                }
-            })
-            .catch(err => {
-                if (selectEl) selectEl.disabled = false;
-                console.error("❌ Error update keterangan:", err);
-                alert("Gagal menghubungi server. Cek koneksi internet Anda.");
-            });
-        }
-
-        function updateHariValidasi(id, hari, selectEl) {
-            if (selectEl) selectEl.disabled = true;
-
-            // Update cache lokal dulu supaya UI langsung responsif
-            const idx = databaseValidasiAnggota.findIndex(item => String(item.id) === String(id));
-            if (idx !== -1) databaseValidasiAnggota[idx].hari = hari;
-
-            fetch(URL_VALIDASI_ANGGOTA, {
-                method: "POST", mode: "cors",
-                headers: { "Content-Type": "text/plain;charset=utf-8" },
-                body: JSON.stringify({ action: "updateHari", data: { id, hari } })
-            })
-            .then(r => r.json())
-            .then(result => {
-                if (selectEl) selectEl.disabled = false;
-                if (result.status !== "success") {
-                    console.warn("Gagal simpan hari di server:", result.message);
-                    alert("Gagal menyimpan perubahan ke server: " + result.message);
-                } else {
-                    console.log("✅ Hari berhasil diupdate:", hari);
-                }
-            })
-            .catch(err => {
-                if (selectEl) selectEl.disabled = false;
-                console.error("❌ Error update hari:", err);
-                alert("Gagal menghubungi server. Cek koneksi internet Anda.");
-            });
-        }
-
-        // =========================================================================
-        // FITUR MANDIRI: SUB MENU DATA BELUM DIMONITORING (SPREADSHEET TERPISAH)
+        // HELPER DATA BELUM DIMONITORING (SPREADSHEET TERPISAH) — dipakai card Monitoring 2026
         // URL Web App diatur langsung di konstanta URL_BELUM_MONITORING_MANDIRI
         // (lihat bagian atas script), BUKAN di localStorage per-perangkat, supaya
         // semua user membaca sumber data yang sama.
         // =========================================================================
         let databaseBelumMonitoring = [];
-        let stafFilterTargetBelumMonitoring = null;
 
         // Cek apakah tanggal cair sudah lebih dari 14 hari dari hari ini.
         // Menangani ISO string maupun serial number Google Sheets.
@@ -4232,77 +3522,1182 @@
                 });
         }
 
-        // Dipakai oleh tombol "Sinkron Server" pada tab Data Belum Dimonitoring
-        function sinkronBelumMonitoring(btn, stafFilter) {
-            const tbody = document.getElementById('tbody-belum-monitoring');
 
-            if (!URL_BELUM_MONITORING_MANDIRI || URL_BELUM_MONITORING_MANDIRI.includes("https://script.google.com/macros/s/AKfycbw0TtX3tj3urL7pw_Im5ZCKb4tBxR7ExSMigDzGfs_spBPqnzgMRT3o-0hA3AZ5B0oc/exec")) {
-                tbody.innerHTML = `<tr><td colspan="7" class="text-center py-8 text-amber-400 italic">URL_BELUM_MONITORING_MANDIRI belum diisi di dalam script (hubungi admin/developer).</td></tr>`;
+
+        // =========================================================================
+        // FITUR MANDIRI: SUB MENU STATUS ANGGOTA STAF
+        // TAMPILAN CONTOH: saat ini memakai DATA CONTOH (dibuat otomatis di browser),
+        // belum terhubung ke Google Spreadsheet/GS. Satu baris = satu anggota:
+        //   { id, namaAnggota, namaStaf, barcode, statusLogin, kendalaLogin }
+        //   kendalaLogin: alasan belum login (kosong jika sudah login)
+        //   barcode     : "Ada" / "Tidak Ada"
+        //   statusLogin : "Sudah Login" / "Belum Login"
+        // Nanti cukup ganti isi buatDataContohStatusAnggota() dengan data asli.
+        // =========================================================================
+        let databaseStatusAnggotaStaf = [];
+
+        // Kategori kendala untuk anggota yang belum login
+        const KATEGORI_KENDALA_LOGIN = [
+            { nama: "Sudah Sepuh",           ikon: "fa-user-clock" },
+            { nama: "Tidak Punya HP",        ikon: "fa-phone-slash" },
+            { nama: "HP Tidak Mendukung",    ikon: "fa-mobile" },
+            { nama: "Kendala Sinyal/Kuota",  ikon: "fa-signal" },
+            { nama: "Lainnya",               ikon: "fa-ellipsis-h" }
+        ];
+
+        function _normNamaStatusAnggota(v) {
+            return String(v ?? "").toLowerCase().replace(/\s+/g, ' ').trim();
+        }
+
+        // true = "ada"/"sudah login"; kosong atau diawali tidak/belum/no/0/-/false = false
+        function _statusPositifAnggota(v) {
+            const t = _normNamaStatusAnggota(v);
+            if (!t) return false;
+            return !/^(tidak|belum|no|0|-|false|kosong)/.test(t);
+        }
+
+        // Data contoh tetap (deterministik): hasilnya sama setiap kali dibuka
+        function buatDataContohStatusAnggota() {
+            let seed = 20260101;
+            const acak = () => {
+                seed = (seed * 1664525 + 1013904223) % 4294967296;
+                return seed / 4294967296;
+            };
+
+            const data = [];
+            let noUrut = 1;
+            listStaf.forEach(staf => {
+                const jumlah = 28 + Math.floor(acak() * 33);      // 28 - 60 anggota per staf
+                const peluangBarcode = 0.55 + acak() * 0.40;      // beda tiap staf
+                const peluangLogin   = 0.40 + acak() * 0.50;
+                for (let i = 0; i < jumlah; i++) {
+                    const sudahLogin = acak() < peluangLogin;
+                    const r = acak();
+                    const kendala = sudahLogin ? "" :
+                        (r < 0.35 ? "Sudah Sepuh" :
+                         r < 0.60 ? "Tidak Punya HP" :
+                         r < 0.80 ? "HP Tidak Mendukung" :
+                         r < 0.93 ? "Kendala Sinyal/Kuota" : "Lainnya");
+                    data.push({
+                        id: String(1000 + noUrut),
+                        namaAnggota: "Anggota " + noUrut,
+                        namaStaf: staf,
+                        barcode: acak() < peluangBarcode ? "Ada" : "Tidak Ada",
+                        statusLogin: sudahLogin ? "Sudah Login" : "Belum Login",
+                        kendalaLogin: kendala
+                    });
+                    noUrut++;
+                }
+            });
+            return data;
+        }
+
+        function muatStatusAnggotaStaf(tombol = null) {
+            if (!_pakaiServerStatusAnggota()) {
+                pastikanDataStatusAnggota();
+                tampilkanStatusAnggotaStaf();
                 return;
             }
 
-            if (btn) {
-                btn.disabled = true;
-                btn.innerHTML = `<i class="fas fa-sync-alt animate-spin mr-2"></i> Menyinkronkan...`;
+            const container = document.getElementById('container-status-anggota-staf');
+            if (tombol) {
+                tombol.disabled = true;
+                tombol.innerHTML = `<i class="fas fa-sync-alt animate-spin"></i> Memuat...`;
             }
-            tbody.innerHTML = `<tr><td colspan="7" class="text-center py-8 text-slate-400 italic"><i class="fas fa-spinner fa-spin mr-2"></i>Menghubungkan ke server cloud...</td></tr>`;
+            container.innerHTML = `<p class="text-slate-400 italic text-sm col-span-full text-center py-8"><i class="fas fa-spinner fa-spin mr-2"></i>Menghubungkan ke server cloud...</p>`;
 
-            ambilDataBelumMonitoringDariServer()
-                .then(data => {
-                    if (btn) {
-                        btn.disabled = false;
-                        btn.innerHTML = `<i class="fas fa-sync-alt"></i> Sinkron Server`;
-                    }
-                    if (stafFilter) {
-                        const kolomCari = document.getElementById('cari-belum-monitoring');
-                        if (kolomCari) kolomCari.value = stafFilter;
-                        cariBelumMonitoring();
-                    } else {
-                        tampilkanBelumMonitoring(data);
-                    }
+            ambilDataServerStatusAnggota()
+                .then(() => tampilkanStatusAnggotaStaf())
+                .catch(err => {
+                    console.error("Koneksi Error Status Anggota Staf:", err);
+                    container.innerHTML = `<p class="text-rose-400 italic text-sm col-span-full text-center py-4">Gagal memuat data Status Anggota Staf: ${_escHtmlUpload(err.message)}</p>`;
                 })
-                .catch(error => {
-                    if (btn) {
-                        btn.disabled = false;
-                        btn.innerHTML = `<i class="fas fa-sync-alt"></i> Sinkron Server`;
+                .finally(() => {
+                    if (tombol) {
+                        tombol.disabled = false;
+                        tombol.innerHTML = `<i class="fas fa-sync-alt"></i> Update Status`;
                     }
-                    console.error("Error:", error);
-                    tbody.innerHTML = `<tr><td colspan="7" class="text-center py-8 text-rose-400 font-medium">Gagal memuat data dari server.</td></tr>`;
                 });
         }
 
-        function tampilkanBelumMonitoring(dataArray) {
-            const tbody = document.getElementById('tbody-belum-monitoring');
-            if (!dataArray || dataArray.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="7" class="text-center py-8 text-slate-500 italic">Tidak ada data belum dimonitoring. 🎉</td></tr>`;
-                return;
-            }
-            let html = "";
-            dataArray.forEach((item, idx) => {
-                html += `
-                    <tr class="hover:bg-slate-900/50 transition-colors border-b border-slate-900/40">
-                        <td class="py-3 px-4 text-center text-slate-500">${idx + 1}</td>
-                        <td class="py-3 px-4 font-mono">${item.id ?? "-"}</td>
-                        <td class="py-3 px-4 font-mono font-bold text-slate-300">${item.noPinjaman ?? "-"}</td>
-                        <td class="py-3 px-4 font-semibold text-slate-200">${item.namaAnggota ?? "-"}</td>
-                        <td class="py-3 px-4"><span class="bg-slate-800 px-2 py-0.5 rounded text-indigo-400 font-mono font-bold">${item.kodeCenter ?? "-"}</span></td>
-                        <td class="py-3 px-4 text-slate-300">${formatTglCairBelumMonitoring(item.tanggalCair)}</td>
-                        <td class="py-3 px-4 font-medium text-amber-400">${item.namaStaf ?? "-"}</td>
-                    </tr>`;
+        function tampilkanStatusAnggotaStaf() {
+            const container = document.getElementById('container-status-anggota-staf');
+
+            // Hitung statistik per staf (nama dicocokkan tanpa peduli huruf besar/kecil & spasi)
+            const statistik = {};
+            listStaf.forEach(staf => {
+                statistik[_normNamaStatusAnggota(staf)] = { anggota: 0, barcodeAda: 0, barcodeTidak: 0, loginSudah: 0, loginBelum: 0, kendala: {} };
             });
-            tbody.innerHTML = html;
+
+            databaseStatusAnggotaStaf.forEach(item => {
+                const s = statistik[_normNamaStatusAnggota(item.namaStaf)];
+                if (!s) return;
+                s.anggota++;
+                if (_statusPositifAnggota(item.barcode)) s.barcodeAda++; else s.barcodeTidak++;
+                if (_statusPositifAnggota(item.statusLogin)) {
+                    s.loginSudah++;
+                } else {
+                    s.loginBelum++;
+                    const nama = KATEGORI_KENDALA_LOGIN.some(k => k.nama === item.kendalaLogin) ? item.kendalaLogin : "Lainnya";
+                    s.kendala[nama] = (s.kendala[nama] || 0) + 1;
+                }
+            });
+
+            let htmlCard = "";
+            const grand = { anggota: 0, barcodeAda: 0, barcodeTidak: 0, loginSudah: 0, loginBelum: 0 };
+            const grandKendala = {};
+
+            listStaf.forEach(staf => {
+                const s = statistik[_normNamaStatusAnggota(staf)];
+                Object.keys(grand).forEach(k => grand[k] += s[k]);
+                Object.keys(s.kendala).forEach(k => grandKendala[k] = (grandKendala[k] || 0) + s.kendala[k]);
+
+                const barisKendala = KATEGORI_KENDALA_LOGIN
+                    .filter(k => s.kendala[k.nama] > 0)
+                    .map(k => `
+                            <div class="flex justify-between items-center bg-slate-900/20 px-2 py-1 rounded">
+                                <span class="text-slate-400"><i class="fas ${k.ikon} w-4 text-center mr-1 opacity-60"></i>${k.nama}</span>
+                                <span class="font-bold text-rose-400">${s.kendala[k.nama]}</span>
+                            </div>`).join('');
+
+                const persenLogin = s.anggota > 0 ? Math.round((s.loginSudah / s.anggota) * 100) : 0;
+
+                htmlCard += `
+                    <div class="bg-gradient-to-b from-slate-950 to-slate-900 border border-slate-800 hover:border-slate-700/80 rounded-2xl p-5 shadow-xl shadow-slate-950/20 transition-all group animate-fade-in">
+                        <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-indigo-600/10 text-indigo-400 flex items-center justify-center font-bold text-sm group-hover:bg-indigo-600 group-hover:text-white transition-all">
+                                    <i class="fas fa-user-tie text-base"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-slate-200 group-hover:text-indigo-400 transition-colors text-sm md:text-base">${staf.trim()}</h4>
+                                    <p class="text-[11px] text-slate-500 font-medium tracking-wide">Staf Lapang</p>
+                                </div>
+                            </div>
+                            <span class="text-xs bg-slate-900 px-2 py-1 rounded-lg border border-slate-800 font-mono text-slate-400 font-semibold">${persenLogin}% Login</span>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3 text-xs">
+                            <div class="bg-slate-900/60 p-2.5 rounded-xl border border-slate-900 col-span-2">
+                                <span class="text-slate-400 block mb-0.5">Jumlah Anggota</span>
+                                <span class="text-base font-extrabold text-cyan-400">${s.anggota} <span class="text-[10px] font-normal text-slate-500">Anggota</span></span>
+                            </div>
+                            <div class="bg-slate-900/60 p-2.5 rounded-xl border border-slate-900">
+                                <span class="text-slate-400 block mb-0.5"><i class="fas fa-barcode mr-1 opacity-60"></i>Barcode Ada</span>
+                                <span class="text-base font-extrabold text-emerald-400">${s.barcodeAda}</span>
+                            </div>
+                            <div class="bg-slate-900/60 p-2.5 rounded-xl border border-slate-900">
+                                <span class="text-slate-400 block mb-0.5"><i class="fas fa-barcode mr-1 opacity-60"></i>Barcode Tidak Ada</span>
+                                <span class="text-base font-extrabold text-rose-400">${s.barcodeTidak}</span>
+                            </div>
+                            <div class="bg-slate-900/60 p-2.5 rounded-xl border border-slate-900">
+                                <span class="text-slate-400 block mb-0.5"><i class="fas fa-sign-in-alt mr-1 opacity-60"></i>Sudah Login</span>
+                                <span class="text-base font-extrabold text-emerald-400">${s.loginSudah}</span>
+                            </div>
+                            <div class="bg-slate-900/60 p-2.5 rounded-xl border border-slate-900">
+                                <span class="text-slate-400 block mb-0.5"><i class="fas fa-sign-in-alt mr-1 opacity-60"></i>Belum Login</span>
+                                <span class="text-base font-extrabold text-rose-400">${s.loginBelum}</span>
+                            </div>
+                        </div>
+
+                        <div class="space-y-2 border-t border-slate-800/60 mt-4 pt-3 text-xs">
+                            <p class="text-slate-300 font-semibold mb-1"><i class="fas fa-exclamation-circle text-rose-400 mr-1"></i>Kendala Belum Login</p>
+                            ${barisKendala || `<p class="text-slate-500 italic">Tidak ada kendala 🎉</p>`}
+                        </div>
+                    </div>`;
+            });
+
+            container.innerHTML = htmlCard;
+
+            document.getElementById('sa-total-staf').textContent     = listStaf.length;
+            document.getElementById('sa-total-anggota').textContent  = grand.anggota;
+            document.getElementById('sa-barcode-ada').textContent    = grand.barcodeAda;
+            document.getElementById('sa-barcode-tidak').textContent  = grand.barcodeTidak;
+            document.getElementById('sa-login-sudah').textContent    = grand.loginSudah;
+            document.getElementById('sa-login-belum').textContent    = grand.loginBelum;
+            document.getElementById('ringkasan-status-anggota').classList.remove('hidden');
+
+            // Ringkasan kendala belum login (semua staf)
+            document.getElementById('sa-kendala-total').textContent = grand.loginBelum + ' Anggota';
+            document.getElementById('sa-kendala-daftar').innerHTML = KATEGORI_KENDALA_LOGIN.map(k => `
+                <div class="bg-slate-950/60 border border-slate-800 rounded-xl p-3 text-center">
+                    <i class="fas ${k.ikon} text-rose-400 text-sm mb-1"></i>
+                    <p class="text-[10px] text-slate-400 leading-tight mb-1">${k.nama}</p>
+                    <p class="text-lg font-extrabold text-rose-400">${grandKendala[k.nama] || 0}</p>
+                </div>`).join('');
+            document.getElementById('ringkasan-kendala-login').classList.remove('hidden');
+            perbaruiInfoSumberStatusAnggota();
         }
 
-        function cariBelumMonitoring() {
-            const keyword = document.getElementById('cari-belum-monitoring').value.toLowerCase().trim();
-            const hasilFilter = databaseBelumMonitoring.filter(item => {
-                return String(item.namaAnggota ?? "").toLowerCase().includes(keyword) ||
-                       String(item.id ?? "").toLowerCase().includes(keyword) ||
-                       String(item.noPinjaman ?? "").toLowerCase().includes(keyword) ||
-                       String(item.kodeCenter ?? "").toLowerCase().includes(keyword) ||
-                       String(item.namaStaf ?? "").toLowerCase().includes(keyword);
+        // =========================================================================
+        // FITUR: UPDATE STATUS ANGGOTA STAF (upload Excel/CSV, opsi Tambahkan / Hapus)
+        // Data disimpan di localStorage browser ini (belum terhubung ke server/GS),
+        // dan langsung dipakai oleh sub menu Status Anggota Staf.
+        // =========================================================================
+        const KUNCI_STORAGE_STATUS_ANGGOTA = 'status_anggota_staf_v1';
+        let _statusAnggotaSiap = false;
+        let _statusAnggotaSampel = true;      // true = masih data contoh
+        let _statusAnggotaDiupdate = null;    // timestamp update terakhir
+        let modeUpdateStatusAnggota = 'tambah';
+        let _objekUploadStatus = null;        // isi mentah file yang dipilih
+        let _hasilAnalisisUploadStatus = null;
+        let _namaFileUploadStatus = '';
+
+        const KOLOM_UPLOAD_STATUS = {
+            id:           ['id', 'idanggota', 'clientid', 'noid', 'idklien'],
+            namaAnggota:  ['namaanggota', 'nama', 'clientname', 'namaklien', 'anggota'],
+            namaStaf:     ['namastaf', 'staf', 'staff', 'namastaff', 'petugas'],
+            barcode:      ['barcode', 'kodebarcode'],
+            statusLogin:  ['statuslogin', 'login', 'statusloginanggota'],
+            kendalaLogin: ['kendalalogin', 'kendalabelumlogin', 'kendala', 'alasanbelumlogin', 'alasan']
+        };
+
+        function _kunciHeaderUpload(h) {
+            return String(h ?? '').toLowerCase().replace(/[^a-z0-9]/g, '');
+        }
+
+        function _escHtmlUpload(v) {
+            return String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        }
+
+        // ---------- Penyimpanan ----------
+        function simpanStatusAnggotaKeStorage() {
+            try {
+                localStorage.setItem(KUNCI_STORAGE_STATUS_ANGGOTA, JSON.stringify({
+                    sample: _statusAnggotaSampel,
+                    updated: _statusAnggotaDiupdate,
+                    data: databaseStatusAnggotaStaf
+                }));
+                return true;
+            } catch (e) {
+                console.warn('Gagal menyimpan Status Anggota Staf ke penyimpanan browser:', e);
+                return false;
+            }
+        }
+
+        function pastikanDataStatusAnggota() {
+            if (_pakaiServerStatusAnggota()) return;   // mode server: data diambil dari GS
+            if (_statusAnggotaSiap) return;
+            _statusAnggotaSiap = true;
+            try {
+                const raw = localStorage.getItem(KUNCI_STORAGE_STATUS_ANGGOTA);
+                if (raw) {
+                    const o = JSON.parse(raw);
+                    if (o && Array.isArray(o.data)) {
+                        databaseStatusAnggotaStaf = o.data;
+                        _statusAnggotaSampel = !!o.sample;
+                        _statusAnggotaDiupdate = o.updated || null;
+                        return;
+                    }
+                }
+            } catch (e) { /* abaikan, pakai data contoh */ }
+            databaseStatusAnggotaStaf = buatDataContohStatusAnggota();
+            _statusAnggotaSampel = true;
+            _statusAnggotaDiupdate = null;
+        }
+
+        function _formatWaktuUpdateStatus(ts) {
+            if (!ts) return '-';
+            return new Date(ts).toLocaleString('id-ID', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+        }
+
+        function perbaruiInfoSumberStatusAnggota() {
+            const el = document.getElementById('sa-info-sumber');
+            if (!el) return;
+            if (_statusAnggotaSampel) {
+                el.textContent = 'Data contoh — upload data asli lewat Rekap Data MIS › Update Status Anggota Staf';
+            } else if (databaseStatusAnggotaStaf.length === 0) {
+                el.textContent = 'Belum ada data — upload lewat Rekap Data MIS › Update Status Anggota Staf';
+            } else {
+                el.textContent = `${_pakaiServerStatusAnggota() ? 'Data server' : 'Data upload (browser ini)'} · ${databaseStatusAnggotaStaf.length} anggota · diperbarui ${_formatWaktuUpdateStatus(_statusAnggotaDiupdate)}`;
+            }
+        }
+
+        function perbaruiInfoUpdateStatusAnggota() {
+            const set = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
+            set('ua-info-total', databaseStatusAnggotaStaf.length);
+            set('ua-info-sumber', _statusAnggotaSampel ? 'Data contoh' : (_pakaiServerStatusAnggota() ? 'Server (semua user)' : 'Browser ini saja'));
+            set('ua-info-waktu', _formatWaktuUpdateStatus(_statusAnggotaDiupdate));
+            // segarkan tabel editor (kecuali sedang ada perubahan yang belum disimpan)
+            if (_hitungPerubahanGrid().total === 0) bangunGridStatusAnggota();
+        }
+
+        // ---------- Pilih opsi ----------
+        function pilihOpsiUpdateStatus(mode) {
+            modeUpdateStatusAnggota = mode;
+            const aktifTambah = "cursor-pointer border rounded-2xl p-4 text-left transition-all border-emerald-500 bg-emerald-500/10 text-emerald-300";
+            const aktifHapus  = "cursor-pointer border rounded-2xl p-4 text-left transition-all border-rose-500 bg-rose-500/10 text-rose-300";
+            const nonaktif    = "cursor-pointer border rounded-2xl p-4 text-left transition-all border-slate-800 bg-slate-900/60 text-slate-400 hover:border-slate-700";
+            document.getElementById('ua-opsi-tambah').className = mode === 'tambah' ? aktifTambah : nonaktif;
+            document.getElementById('ua-opsi-hapus').className  = mode === 'hapus'  ? aktifHapus  : nonaktif;
+
+            document.getElementById('ua-petunjuk').innerHTML = mode === 'tambah'
+                ? `<b class="text-slate-300">Kolom wajib:</b> ID, Nama Staf, Barcode (Ada / Tidak Ada), Status Login (Sudah Login / Belum Login).<br>
+                   <b class="text-slate-300">Kolom opsional:</b> Nama Anggota, Kendala Login (diisi jika belum login).<br>
+                   Jika ID sudah ada, datanya <b>diperbarui</b>; jika belum ada, <b>ditambahkan</b>. Data contoh otomatis diganti oleh data upload pertama.`
+                : `<b class="text-slate-300">Kolom wajib:</b> hanya ID anggota. Kolom lain di dalam file diabaikan.<br>
+                   Anggota dengan ID yang ada di file akan <b>dihapus</b> dari Status Anggota Staf.`;
+
+            if (_objekUploadStatus) {
+                _hasilAnalisisUploadStatus = analisisUploadStatus(_objekUploadStatus, mode);
+                tampilkanPreviewUploadStatus();
+            }
+        }
+
+        // ---------- Membaca file ----------
+        function _deteksiPemisahCsv(teks) {
+            const baris = teks.split(/\r?\n/).find(b => b.trim() !== '') || '';
+            const hitung = { ';': 0, ',': 0, '\t': 0 };
+            let dalamKutip = false;
+            for (const ch of baris) {
+                if (ch === '"') dalamKutip = !dalamKutip;
+                else if (!dalamKutip && ch in hitung) hitung[ch]++;
+            }
+            return Object.keys(hitung).sort((a, b) => hitung[b] - hitung[a])[0];
+        }
+
+        function _parseCsvTeks(teks) {
+            teks = teks.replace(/^\uFEFF/, '');
+            let sep = null;
+            const m = teks.match(/^sep=(.)\r?\n/i);   // baris "sep=;" bawaan Excel
+            if (m) { sep = m[1]; teks = teks.slice(m[0].length); }
+            if (!sep) sep = _deteksiPemisahCsv(teks);
+
+            const hasil = [];
+            let baris = [], sel = '', kutip = false;
+            for (let i = 0; i < teks.length; i++) {
+                const ch = teks[i];
+                if (kutip) {
+                    if (ch === '"') { if (teks[i + 1] === '"') { sel += '"'; i++; } else kutip = false; }
+                    else sel += ch;
+                } else if (ch === '"') kutip = true;
+                else if (ch === sep) { baris.push(sel); sel = ''; }
+                else if (ch === '\n' || ch === '\r') {
+                    if (ch === '\r' && teks[i + 1] === '\n') i++;
+                    baris.push(sel); sel = ''; hasil.push(baris); baris = [];
+                } else sel += ch;
+            }
+            if (sel !== '' || baris.length) { baris.push(sel); hasil.push(baris); }
+            return hasil;
+        }
+
+        function _csvKeObjek(teks) {
+            const baris = _parseCsvTeks(teks);
+            if (baris.length === 0) return [];
+            const header = baris[0].map(h => String(h).trim());
+            return baris.slice(1).map(r => {
+                const o = {};
+                header.forEach((h, i) => { if (h !== '') o[h] = r[i] !== undefined ? r[i] : ''; });
+                return o;
             });
-            tampilkanBelumMonitoring(hasilFilter);
+        }
+
+        function _excelKeObjek(buffer) {
+            if (typeof XLSX === 'undefined') {
+                throw new Error('Pustaka pembaca Excel belum termuat (cek koneksi internet). Simpan file sebagai CSV lalu upload ulang.');
+            }
+            const wb = XLSX.read(buffer, { type: 'array' });
+            const ws = wb.Sheets[wb.SheetNames[0]];
+            return XLSX.utils.sheet_to_json(ws, { defval: '', raw: false });
+        }
+
+        function bacaFileUploadStatus(file) {
+            return new Promise((resolve, reject) => {
+                const ext = (file.name.split('.').pop() || '').toLowerCase();
+                const reader = new FileReader();
+                reader.onerror = () => reject(new Error('Gagal membaca file.'));
+                if (['csv', 'tsv', 'txt'].includes(ext)) {
+                    reader.onload = () => { try { resolve(_csvKeObjek(String(reader.result))); } catch (e) { reject(e); } };
+                    reader.readAsText(file);
+                } else if (['xlsx', 'xls', 'xlsm', 'ods'].includes(ext)) {
+                    reader.onload = () => { try { resolve(_excelKeObjek(reader.result)); } catch (e) { reject(e); } };
+                    reader.readAsArrayBuffer(file);
+                } else {
+                    reject(new Error(`Format file .${ext} tidak didukung. Gunakan .xlsx, .xls, .csv, atau .ods.`));
+                }
+            });
+        }
+
+        // ---------- Analisis isi file ----------
+        function analisisUploadStatus(objs, mode) {
+            const hasil = { valid: [], invalid: [], duplikat: 0, kolomHilang: [], kolomTerbaca: [], totalBaris: 0 };
+            if (!objs || objs.length === 0) { hasil.kolomHilang = ['(file kosong)']; return hasil; }
+
+            const headers = Object.keys(objs[0]);
+            hasil.kolomTerbaca = headers;
+            const peta = {};
+            Object.keys(KOLOM_UPLOAD_STATUS).forEach(f => {
+                const h = headers.find(h => KOLOM_UPLOAD_STATUS[f].includes(_kunciHeaderUpload(h)));
+                if (h !== undefined) peta[f] = h;
+            });
+            // Cadangan: cocokkan judul kolom yang MENGANDUNG kata kunci (mis. "Kode Staff", "Staff Lapang")
+            const KATA_KUNCI_KOLOM = {
+                namaStaf: ['staf', 'staff', 'petugas', 'pegawai'],
+                barcode: ['barcode'],
+                statusLogin: ['login']
+            };
+            Object.keys(KATA_KUNCI_KOLOM).forEach(f => {
+                if (peta[f]) return;
+                const dipakai = Object.values(peta);
+                const h = headers.find(h => {
+                    const k = _kunciHeaderUpload(h);
+                    return !dipakai.includes(h) && !k.includes('kendala') && KATA_KUNCI_KOLOM[f].some(w => k.includes(w));
+                });
+                if (h !== undefined) peta[f] = h;
+            });
+
+            const wajib = mode === 'hapus' ? ['id'] : ['id', 'namaStaf', 'barcode', 'statusLogin'];
+            const labelKolom = { id: 'ID', namaStaf: 'Nama Staf', barcode: 'Barcode', statusLogin: 'Status Login' };
+            hasil.kolomHilang = wajib.filter(f => !peta[f]).map(f => labelKolom[f]);
+            if (hasil.kolomHilang.length) return hasil;
+
+            const stafResmi = {};
+            listStaf.forEach(n => { stafResmi[_normNamaStatusAnggota(n)] = n.trim(); });
+
+            const idx = {};   // id -> posisi di hasil.valid
+            objs.forEach((o, i) => {
+                const val = f => peta[f] ? String(o[peta[f]] ?? '').trim() : '';
+                if (Object.values(o).every(v => String(v ?? '').trim() === '')) return;   // baris kosong
+                hasil.totalBaris++;
+                const nomorBaris = i + 2;   // baris 1 = judul kolom
+                const id = val('id');
+                if (!id) { hasil.invalid.push({ baris: nomorBaris, alasan: 'ID kosong' }); return; }
+
+                let rekaman;
+                if (mode === 'hapus') {
+                    rekaman = { id };
+                } else {
+                    const staf = stafResmi[_normNamaStatusAnggota(val('namaStaf'))];
+                    if (!staf) { hasil.invalid.push({ baris: nomorBaris, alasan: `Nama staf tidak dikenali (${val('namaStaf') || 'kosong'})` }); return; }
+                    const sudahLogin = _statusPositifAnggota(val('statusLogin'));
+                    let kendala = '';
+                    if (!sudahLogin) {
+                        const cocok = KATEGORI_KENDALA_LOGIN.find(k => _kunciHeaderUpload(k.nama) === _kunciHeaderUpload(val('kendalaLogin')));
+                        kendala = cocok ? cocok.nama : 'Lainnya';
+                    }
+                    rekaman = {
+                        id,
+                        namaAnggota: val('namaAnggota') || '-',
+                        namaStaf: staf,
+                        barcode: _statusPositifAnggota(val('barcode')) ? 'Ada' : 'Tidak Ada',
+                        statusLogin: sudahLogin ? 'Sudah Login' : 'Belum Login',
+                        kendalaLogin: kendala
+                    };
+                }
+
+                if (id in idx) { hasil.duplikat++; hasil.valid[idx[id]] = rekaman; }   // ID ganda di file: yang terakhir dipakai
+                else { idx[id] = hasil.valid.length; hasil.valid.push(rekaman); }
+            });
+            return hasil;
+        }
+
+        function pilihFileUploadStatus(file) {
+            if (!file) return;
+            _namaFileUploadStatus = file.name;
+            document.getElementById('ua-nama-file').textContent = file.name;
+            document.getElementById('ua-hasil').classList.add('hidden');
+
+            // mode server: segarkan dulu data tersimpan agar pratinjau (akan dihapus / diperbarui) akurat
+            const segarkan = _pakaiServerStatusAnggota() ? ambilDataServerStatusAnggota().catch(() => null) : Promise.resolve();
+            Promise.all([bacaFileUploadStatus(file), segarkan])
+                .then(([objs]) => {
+                    _objekUploadStatus = objs;
+                    _hasilAnalisisUploadStatus = analisisUploadStatus(objs, modeUpdateStatusAnggota);
+                    tampilkanPreviewUploadStatus();
+                })
+                .catch(err => {
+                    _objekUploadStatus = null;
+                    _hasilAnalisisUploadStatus = null;
+                    const box = document.getElementById('ua-preview');
+                    box.classList.remove('hidden');
+                    box.innerHTML = `<div class="bg-rose-500/10 border border-rose-500/30 text-rose-300 text-sm rounded-xl p-4"><i class="fas fa-times-circle mr-1"></i>${_escHtmlUpload(err.message)}</div>`;
+                });
+        }
+
+        function _resetUploadStatus() {
+            _objekUploadStatus = null;
+            _hasilAnalisisUploadStatus = null;
+            _namaFileUploadStatus = '';
+            document.getElementById('ua-file').value = '';
+            document.getElementById('ua-nama-file').textContent = '';
+            const box = document.getElementById('ua-preview');
+            box.classList.add('hidden');
+            box.innerHTML = '';
+        }
+
+        // ---------- Pratinjau ----------
+        function tampilkanPreviewUploadStatus() {
+            const box = document.getElementById('ua-preview');
+            const h = _hasilAnalisisUploadStatus;
+            box.classList.remove('hidden');
+            if (!h) { box.innerHTML = ''; return; }
+
+            if (h.kolomHilang.length) {
+                box.innerHTML = `<div class="bg-rose-500/10 border border-rose-500/30 text-rose-300 text-sm rounded-xl p-4">
+                    <i class="fas fa-times-circle mr-1"></i>Kolom wajib tidak ditemukan di file: <b>${_escHtmlUpload(h.kolomHilang.join(', '))}</b>.
+                    <p class="text-xs text-rose-300/70 mt-1">Judul kolom harus ada di baris pertama file. Ubah judul kolom yang sesuai menjadi <b>${_escHtmlUpload(h.kolomHilang.join(', '))}</b>, atau unduh template CSV sebagai contoh.</p>
+                    <p class="text-xs text-slate-400 mt-2">Kolom yang terbaca di file Anda: <span class="font-mono text-slate-300">${_escHtmlUpload(h.kolomTerbaca.length ? h.kolomTerbaca.join(' | ') : '(tidak ada)')}</span></p></div>`;
+                return;
+            }
+
+            const adaDi = {};
+            databaseStatusAnggotaStaf.forEach(a => { adaDi[String(a.id)] = a; });
+            const mode = modeUpdateStatusAnggota;
+
+            let ringkasan, kolomTabel, barisTabel;
+            if (mode === 'tambah') {
+                const diperbarui = h.valid.filter(v => (v.id in adaDi) && !_statusAnggotaSampel).length;
+                const baru = h.valid.length - diperbarui;
+                ringkasan = `<span class="text-emerald-400 font-bold">${baru}</span> akan ditambahkan, <span class="text-amber-400 font-bold">${diperbarui}</span> akan diperbarui`;
+                kolomTabel = ['ID', 'Nama Anggota', 'Staf', 'Barcode', 'Login', 'Kendala'];
+                barisTabel = h.valid.slice(0, 5).map(v => [v.id, v.namaAnggota, v.namaStaf, v.barcode, v.statusLogin, v.kendalaLogin || '-']);
+            } else {
+                const ditemukan = h.valid.filter(v => v.id in adaDi).length;
+                ringkasan = `<span class="text-rose-400 font-bold">${ditemukan}</span> akan dihapus, <span class="text-slate-400 font-bold">${h.valid.length - ditemukan}</span> ID tidak ditemukan`;
+                kolomTabel = ['ID', 'Nama Anggota', 'Staf', 'Status'];
+                barisTabel = h.valid.slice(0, 5).map(v => {
+                    const a = adaDi[v.id];
+                    return [v.id, a ? a.namaAnggota : '-', a ? a.namaStaf : '-', a ? 'Akan dihapus' : 'Tidak ditemukan'];
+                });
+            }
+
+            const thead = kolomTabel.map(k => `<th class="py-2 px-3 text-left font-semibold">${k}</th>`).join('');
+            const tbody = barisTabel.map(r => `<tr class="border-t border-slate-800">${r.map(c => `<td class="py-2 px-3 text-slate-300">${_escHtmlUpload(c)}</td>`).join('')}</tr>`).join('');
+
+            const masalah = h.invalid.length === 0 ? '' : `
+                <div class="mt-3 bg-amber-500/10 border border-amber-500/30 rounded-xl p-3 text-xs text-amber-300">
+                    <p class="font-semibold mb-1"><i class="fas fa-exclamation-triangle mr-1"></i>${h.invalid.length} baris dilewati:</p>
+                    <ul class="list-disc pl-5 space-y-0.5">
+                        ${h.invalid.slice(0, 5).map(m => `<li>Baris ${m.baris}: ${_escHtmlUpload(m.alasan)}</li>`).join('')}
+                        ${h.invalid.length > 5 ? `<li>...dan ${h.invalid.length - 5} baris lainnya</li>` : ''}
+                    </ul>
+                </div>`;
+            const catatanDuplikat = h.duplikat > 0
+                ? `<p class="text-[11px] text-slate-500 mt-2">${h.duplikat} ID ganda di dalam file — yang dipakai adalah baris paling bawah.</p>` : '';
+            const catatanSampel = (mode === 'tambah' && _statusAnggotaSampel)
+                ? `<p class="text-[11px] text-amber-400 mt-2"><i class="fas fa-info-circle mr-1"></i>Data contoh saat ini akan diganti seluruhnya oleh data dari file ini.</p>` : '';
+
+            const bisaProses = h.valid.length > 0;
+            const labelProses = mode === 'tambah' ? '<i class="fas fa-plus-circle"></i> Proses & Tambahkan' : '<i class="fas fa-trash-alt"></i> Proses & Hapus';
+            const warnaProses = mode === 'tambah' ? 'bg-emerald-600 hover:bg-emerald-500' : 'bg-rose-600 hover:bg-rose-500';
+
+            box.innerHTML = `
+                <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-4">
+                    <div class="flex items-center gap-2 mb-1">
+                        <i class="fas fa-file-alt text-cyan-400"></i>
+                        <p class="text-sm font-bold text-slate-200 break-all">${_escHtmlUpload(_namaFileUploadStatus)}</p>
+                    </div>
+                    <p class="text-xs text-slate-400 mb-3">${h.totalBaris} baris terbaca · ${h.valid.length} valid · ${ringkasan}</p>
+                    ${h.valid.length ? `<div class="overflow-x-auto rounded-xl border border-slate-800">
+                        <table class="w-full text-xs"><thead class="bg-slate-950 text-slate-400"><tr>${thead}</tr></thead><tbody>${tbody}</tbody></table>
+                    </div>
+                    ${h.valid.length > 5 ? `<p class="text-[11px] text-slate-500 mt-1">Menampilkan 5 dari ${h.valid.length} baris valid.</p>` : ''}` : ''}
+                    ${masalah}${catatanDuplikat}${catatanSampel}
+                    <div class="flex flex-wrap gap-2 mt-4">
+                        <button ${bisaProses ? '' : 'disabled'} onclick="prosesUpdateStatusAnggota()" class="cursor-pointer ${warnaProses} disabled:opacity-40 disabled:cursor-not-allowed text-white font-medium text-sm px-5 py-2.5 rounded-xl transition-all flex items-center gap-2">${labelProses}</button>
+                        <button onclick="_resetUploadStatus()" class="cursor-pointer bg-slate-800 hover:bg-slate-700 text-slate-300 font-medium text-sm px-5 py-2.5 rounded-xl transition-all">Batal</button>
+                    </div>
+                </div>`;
+        }
+
+        // ---------- Proses ----------
+        function _tampilkanHasilUpdateStatus(ikon, warna, judul, baris) {
+            const box = document.getElementById('ua-hasil');
+            box.classList.remove('hidden');
+            box.innerHTML = `
+                <div class="bg-${warna}-500/10 border border-${warna}-500/30 rounded-2xl p-4">
+                    <p class="text-sm font-bold text-${warna}-300 mb-1"><i class="fas ${ikon} mr-1"></i>${judul}</p>
+                    <p class="text-xs text-slate-300">${baris}</p>
+                    <button onclick="gantiTab('db-status-anggota-staf')" class="cursor-pointer mt-3 bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium text-xs px-4 py-2 rounded-xl transition-all flex items-center gap-2">
+                        <i class="fas fa-id-card-alt"></i> Lihat di Status Anggota Staf
+                    </button>
+                </div>`;
+        }
+
+        function _simpanDanSegarkanStatusAnggota() {
+            _statusAnggotaSampel = false;
+            _statusAnggotaDiupdate = Date.now();
+            const tersimpan = simpanStatusAnggotaKeStorage();
+            tampilkanStatusAnggotaStaf();          // langsung terupdate di sub menu Status Anggota Staf
+            perbaruiInfoUpdateStatusAnggota();
+            return tersimpan;
+        }
+
+        function prosesUpdateStatusAnggota() {
+            const h = _hasilAnalisisUploadStatus;
+            if (!h || h.kolomHilang.length || h.valid.length === 0) return;
+            if (_hitungPerubahanGrid().total > 0) {
+                alert('Ada perubahan di tabel yang belum disimpan. Simpan atau batalkan dulu sebelum import file.');
+                return;
+            }
+            if (_pakaiServerStatusAnggota()) { prosesUpdateStatusAnggotaServer(h); return; }
+            pastikanDataStatusAnggota();
+
+            if (modeUpdateStatusAnggota === 'tambah') {
+                let data = _statusAnggotaSampel ? [] : databaseStatusAnggotaStaf.slice();
+                const posisi = {};
+                data.forEach((a, i) => { posisi[String(a.id)] = i; });
+                let baru = 0, diperbarui = 0;
+                h.valid.forEach(v => {
+                    if (v.id in posisi) { data[posisi[v.id]] = v; diperbarui++; }
+                    else { posisi[v.id] = data.length; data.push(v); baru++; }
+                });
+                databaseStatusAnggotaStaf = data;
+                const ok = _simpanDanSegarkanStatusAnggota();
+                _tampilkanHasilUpdateStatus('fa-check-circle', 'emerald', 'Data berhasil ditambahkan',
+                    `${baru} anggota baru ditambahkan, ${diperbarui} diperbarui${h.invalid.length ? `, ${h.invalid.length} baris dilewati` : ''}. Total sekarang ${databaseStatusAnggotaStaf.length} anggota.${ok ? '' : ' <b class="text-amber-300">Peringatan: gagal menyimpan ke browser, data hilang saat halaman ditutup.</b>'}`);
+            } else {
+                const hapusId = new Set(h.valid.map(v => v.id));
+                const ditemukan = databaseStatusAnggotaStaf.filter(a => hapusId.has(String(a.id))).length;
+                if (ditemukan === 0) {
+                    _tampilkanHasilUpdateStatus('fa-info-circle', 'amber', 'Tidak ada data yang dihapus', 'Tidak ada ID di dalam file yang cocok dengan data tersimpan.');
+                    _resetUploadStatus();
+                    return;
+                }
+                if (!confirm(`Hapus ${ditemukan} anggota dari Status Anggota Staf? Tindakan ini tidak bisa dibatalkan.`)) return;
+                databaseStatusAnggotaStaf = databaseStatusAnggotaStaf.filter(a => !hapusId.has(String(a.id)));
+                const ok = _simpanDanSegarkanStatusAnggota();
+                _tampilkanHasilUpdateStatus('fa-check-circle', 'emerald', 'Data berhasil dihapus',
+                    `${ditemukan} anggota dihapus, ${h.valid.length - ditemukan} ID tidak ditemukan. Sisa ${databaseStatusAnggotaStaf.length} anggota.${ok ? '' : ' <b class="text-amber-300">Peringatan: gagal menyimpan ke browser.</b>'}`);
+            }
+            _resetUploadStatus();
+        }
+
+        function hapusSemuaDataStatusAnggota() {
+            if (_pakaiServerStatusAnggota()) { hapusSemuaServerStatusAnggota(); return; }
+            pastikanDataStatusAnggota();
+            if (!confirm('Kosongkan SEMUA data Status Anggota Staf (termasuk data contoh)? Tindakan ini tidak bisa dibatalkan.')) return;
+            databaseStatusAnggotaStaf = [];
+            _simpanDanSegarkanStatusAnggota();
+            bangunGridStatusAnggota();
+            _resetUploadStatus();
+            _tampilkanHasilUpdateStatus('fa-check-circle', 'emerald', 'Semua data dikosongkan', 'Sub menu Status Anggota Staf sekarang kosong. Upload data dengan opsi Tambahkan Data untuk mengisinya kembali.');
+        }
+
+        // ---------- Mode server (Google Apps Script): data bersama semua user ----------
+        function _pakaiServerStatusAnggota() {
+            return !!URL_STATUS_ANGGOTA_STAF && !URL_STATUS_ANGGOTA_STAF.includes("GANTI_DENGAN_URL_DEPLOY_ANDA");
+        }
+
+        function ambilDataServerStatusAnggota() {
+            return fetch(`${URL_STATUS_ANGGOTA_STAF}?action=getStatusAnggotaStaf`, { method: "GET", mode: "cors" })
+                .then(r => r.json())
+                .then(res => {
+                    if (res.status !== "success") throw new Error(res.message || "Gagal memuat data.");
+                    databaseStatusAnggotaStaf = res.data || [];
+                    _statusAnggotaSampel = false;
+                    _statusAnggotaDiupdate = res.updated || null;
+                    _statusAnggotaSiap = true;
+                    return databaseStatusAnggotaStaf;
+                });
+        }
+
+        function kirimServerStatusAnggota(payload) {
+            // Content-Type text/plain agar tidak memicu preflight CORS
+            return fetch(URL_STATUS_ANGGOTA_STAF, {
+                method: "POST",
+                headers: { "Content-Type": "text/plain;charset=utf-8" },
+                body: JSON.stringify(Object.assign({ kunci: PASSWORD_ADMIN }, payload))
+            })
+                .then(r => r.json())
+                .then(res => {
+                    if (res.status !== "success") throw new Error(res.message || "Gagal menyimpan data ke server.");
+                    return res;
+                });
+        }
+
+        function siapkanHalamanUpdateStatusAnggota() {
+            if (!_pakaiServerStatusAnggota()) {
+                pastikanDataStatusAnggota();
+                perbaruiInfoUpdateStatusAnggota();
+                return;
+            }
+            const set = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
+            set('ua-info-sumber', 'Menghubungkan...');
+            ambilDataServerStatusAnggota()
+                .then(() => perbaruiInfoUpdateStatusAnggota())
+                .catch(err => { console.error(err); set('ua-info-sumber', 'Gagal terhubung ke server'); });
+        }
+
+        function _tampilkanProsesUpdateStatus(teks) {
+            const box = document.getElementById('ua-hasil');
+            box.classList.remove('hidden');
+            box.innerHTML = `<div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-4 text-sm text-slate-300"><i class="fas fa-spinner fa-spin mr-2"></i>${teks}</div>`;
+        }
+
+        function prosesUpdateStatusAnggotaServer(h) {
+            const mode = modeUpdateStatusAnggota;
+            let payload;
+
+            if (mode === 'tambah') {
+                payload = { action: 'tambahStatusAnggotaStaf', data: h.valid };
+            } else {
+                const adaDi = new Set(databaseStatusAnggotaStaf.map(a => String(a.id)));
+                const ditemukan = h.valid.filter(v => adaDi.has(v.id)).length;
+                if (ditemukan === 0) {
+                    _tampilkanHasilUpdateStatus('fa-info-circle', 'amber', 'Tidak ada data yang dihapus', 'Tidak ada ID di dalam file yang cocok dengan data di server.');
+                    _resetUploadStatus();
+                    return;
+                }
+                if (!confirm(`Hapus ${ditemukan} anggota dari Status Anggota Staf untuk SEMUA user? Tindakan ini tidak bisa dibatalkan.`)) return;
+                payload = { action: 'hapusStatusAnggotaStaf', ids: h.valid.map(v => v.id) };
+            }
+
+            _tampilkanProsesUpdateStatus('Mengirim data ke server...');
+            kirimServerStatusAnggota(payload)
+                .then(res => ambilDataServerStatusAnggota().then(() => res))
+                .then(res => {
+                    tampilkanStatusAnggotaStaf();
+                    perbaruiInfoUpdateStatusAnggota();
+                    if (mode === 'tambah') {
+                        _tampilkanHasilUpdateStatus('fa-check-circle', 'emerald', 'Data berhasil ditambahkan',
+                            `${res.baru} anggota baru ditambahkan, ${res.diperbarui} diperbarui${h.invalid.length ? `, ${h.invalid.length} baris dilewati` : ''}. Total sekarang ${res.total} anggota, dan sudah terlihat oleh semua user.`);
+                    } else {
+                        _tampilkanHasilUpdateStatus('fa-check-circle', 'emerald', 'Data berhasil dihapus',
+                            `${res.dihapus} anggota dihapus, ${res.tidakDitemukan} ID tidak ditemukan. Sisa ${res.total} anggota.`);
+                    }
+                    _resetUploadStatus();
+                })
+                .catch(err => {
+                    console.error(err);
+                    _tampilkanHasilUpdateStatus('fa-times-circle', 'rose', 'Gagal memproses data', _escHtmlUpload(err.message));
+                });
+        }
+
+        function hapusSemuaServerStatusAnggota() {
+            if (!confirm('Kosongkan SEMUA data Status Anggota Staf untuk SEMUA user? Tindakan ini tidak bisa dibatalkan.')) return;
+            _tampilkanProsesUpdateStatus('Mengosongkan data di server...');
+            kirimServerStatusAnggota({ action: 'kosongkanStatusAnggotaStaf' })
+                .then(() => ambilDataServerStatusAnggota())
+                .then(() => {
+                    tampilkanStatusAnggotaStaf();
+                    perbaruiInfoUpdateStatusAnggota();
+                    bangunGridStatusAnggota();
+                    _resetUploadStatus();
+                    _tampilkanHasilUpdateStatus('fa-check-circle', 'emerald', 'Semua data dikosongkan', 'Sub menu Status Anggota Staf sekarang kosong untuk semua user.');
+                })
+                .catch(err => _tampilkanHasilUpdateStatus('fa-times-circle', 'rose', 'Gagal mengosongkan data', _escHtmlUpload(err.message)));
+        }
+
+
+        // =========================================================================
+        // EDITOR TABEL (TAMPILAN SPREADSHEET) — Update Status Anggota Staf
+        // Edit sel langsung, Tambah Data (baris baru), Hapus Data (baris tercentang).
+        // Perubahan dikumpulkan dulu, lalu disimpan dengan "Simpan Perubahan"
+        // (ke browser ini, atau ke server GS bila URL_STATUS_ANGGOTA_STAF sudah diisi)
+        // dan langsung tampil di sub menu Status Anggota Staf.
+        // =========================================================================
+        const UKURAN_HALAMAN_GRID = 100;
+        let _gridData = [];            // salinan kerja semua baris
+        let _gridAsli = {};            // _k -> sidik jari data asli (untuk deteksi perubahan)
+        let _gridSeq = 0;
+        let _gridFilter = '';
+        let _gridHalaman = 1;
+        let _gridSedangSimpan = false;
+        const _gridPilih = new Set();  // _k baris yang dicentang
+
+        function _sidikJariBaris(r) {
+            return [r.id, r.namaAnggota, r.namaStaf, r.barcode, r.statusLogin, r.kendalaLogin].join('\u0001');
+        }
+
+        function _barisBaruKosong(r) {
+            return r.id.trim() === '' && r.namaAnggota.trim() === '' && r.namaStaf.trim() === '';
+        }
+
+        function _hitungPerubahanGrid() {
+            let baru = 0, ubah = 0, hapus = 0;
+            _gridData.forEach(r => {
+                if (r._baru) { if (!_barisBaruKosong(r) && !r._hapus) baru++; }
+                else if (r._hapus) hapus++;
+                else if (_gridAsli[r._k] !== _sidikJariBaris(r)) ubah++;
+            });
+            return { baru, ubah, hapus, total: baru + ubah + hapus };
+        }
+
+        function _gridCari(k) {
+            const n = Number(k);
+            return _gridData.find(r => r._k === n);
+        }
+
+        function bangunGridStatusAnggota() {
+            const resmi = {};
+            listStaf.forEach(n => { resmi[_normNamaStatusAnggota(n)] = n.trim(); });
+            _gridSeq = 0;
+            _gridAsli = {};
+            _gridPilih.clear();
+            _gridData = databaseStatusAnggotaStaf.map(a => {
+                const sudah = _statusPositifAnggota(a.statusLogin);
+                const staf = String(a.namaStaf ?? '').trim();
+                const r = {
+                    _k: ++_gridSeq,
+                    id: String(a.id ?? '').trim(),
+                    namaAnggota: String(a.namaAnggota ?? ''),
+                    namaStaf: resmi[_normNamaStatusAnggota(staf)] || staf,
+                    barcode: _statusPositifAnggota(a.barcode) ? 'Ada' : 'Tidak Ada',
+                    statusLogin: sudah ? 'Sudah Login' : 'Belum Login',
+                    kendalaLogin: sudah ? '' : (KATEGORI_KENDALA_LOGIN.some(k => k.nama === a.kendalaLogin) ? a.kendalaLogin : 'Lainnya'),
+                    _baru: false, _hapus: false, _galat: null
+                };
+                _gridAsli[r._k] = _sidikJariBaris(r);
+                return r;
+            });
+            inisialisasiEventGridStatus();
+            renderGridStatusAnggota();
+        }
+
+        function _gridBarisTampil() {
+            const q = _normNamaStatusAnggota(_gridFilter);
+            const baru = _gridData.filter(r => r._baru).reverse();   // baris baru selalu di atas
+            const lama = _gridData.filter(r => !r._baru).filter(r =>
+                !q || [r.id, r.namaAnggota, r.namaStaf, r.barcode, r.statusLogin, r.kendalaLogin]
+                    .some(v => _normNamaStatusAnggota(v).includes(q)));
+            return baru.concat(lama);
+        }
+
+        const _STYLE_OPSI_GRID = 'style="background:#0f172a;color:#e2e8f0"';
+        const _KELAS_SEL_GRID = 'w-full bg-transparent px-2 py-1.5 text-xs text-slate-200 outline-none focus:bg-cyan-500/10 focus:ring-1 focus:ring-inset focus:ring-cyan-500 disabled:cursor-not-allowed';
+        const _STYLE_GALAT_GRID = 'style="box-shadow: inset 0 0 0 1px #f43f5e; background: rgba(244,63,94,.12)"';
+
+        function _warnaBarisGrid(r) {
+            if (r._hapus) return 'bg-rose-500/10';
+            if (r._baru) return 'bg-emerald-500/10';
+            if (_gridAsli[r._k] !== _sidikJariBaris(r)) return 'bg-amber-500/10';
+            return '';
+        }
+
+        function _htmlBarisGrid(r, no) {
+            const dis = r._hapus ? 'disabled' : '';
+            const g = r._galat || {};
+            const attr = f => `data-k="${r._k}" data-f="${f}" ${g[f] ? _STYLE_GALAT_GRID : ''}`;
+            const namaStaf = listStaf.map(n => n.trim());
+            if (r.namaStaf && !namaStaf.includes(r.namaStaf)) namaStaf.push(r.namaStaf);
+
+            const selStaf = `<select ${attr('namaStaf')} ${dis} class="${_KELAS_SEL_GRID}">
+                <option value="" ${_STYLE_OPSI_GRID}></option>
+                ${namaStaf.map(n => `<option value="${_escHtmlUpload(n)}" ${n === r.namaStaf ? 'selected' : ''} ${_STYLE_OPSI_GRID}>${_escHtmlUpload(n)}</option>`).join('')}
+            </select>`;
+            const selBarcode = `<select ${attr('barcode')} ${dis} class="${_KELAS_SEL_GRID}">
+                ${['Ada', 'Tidak Ada'].map(o => `<option value="${o}" ${o === r.barcode ? 'selected' : ''} ${_STYLE_OPSI_GRID}>${o}</option>`).join('')}
+            </select>`;
+            const selLogin = `<select ${attr('statusLogin')} ${dis} class="${_KELAS_SEL_GRID}">
+                ${['Sudah Login', 'Belum Login'].map(o => `<option value="${o}" ${o === r.statusLogin ? 'selected' : ''} ${_STYLE_OPSI_GRID}>${o}</option>`).join('')}
+            </select>`;
+            const selKendala = `<select ${attr('kendalaLogin')} ${(dis || r.statusLogin === 'Sudah Login') ? 'disabled' : ''} class="${_KELAS_SEL_GRID}">
+                <option value="" ${_STYLE_OPSI_GRID}>-</option>
+                ${KATEGORI_KENDALA_LOGIN.map(k => `<option value="${_escHtmlUpload(k.nama)}" ${k.nama === r.kendalaLogin ? 'selected' : ''} ${_STYLE_OPSI_GRID}>${_escHtmlUpload(k.nama)}</option>`).join('')}
+            </select>`;
+
+            const sel = 'border border-slate-800 p-0';
+            const selId = r._baru
+                ? `<input type="text" ${attr('id')} value="${_escHtmlUpload(r.id)}" placeholder="ID" ${dis} class="${_KELAS_SEL_GRID} font-mono">`
+                : `<span class="block px-2 py-1.5 font-mono text-slate-400">${_escHtmlUpload(r.id)}</span>`;
+
+            return `<tr data-rk="${r._k}" class="${_warnaBarisGrid(r)} ${r._hapus ? 'line-through opacity-60' : ''}">
+                <td class="border border-slate-800 text-center w-9 bg-slate-900/60"><input type="checkbox" data-pilih="${r._k}" ${_gridPilih.has(r._k) ? 'checked' : ''} class="cursor-pointer accent-cyan-500"></td>
+                <td class="border border-slate-800 text-center text-[10px] text-slate-500 bg-slate-900/60 w-10 px-1">${no}</td>
+                <td class="${sel}">${selId}</td>
+                <td class="${sel}"><input type="text" ${attr('namaAnggota')} value="${_escHtmlUpload(r.namaAnggota)}" placeholder="Nama anggota" ${dis} class="${_KELAS_SEL_GRID}"></td>
+                <td class="${sel}">${selStaf}</td>
+                <td class="${sel}">${selBarcode}</td>
+                <td class="${sel}">${selLogin}</td>
+                <td class="${sel}">${selKendala}</td>
+            </tr>`;
+        }
+
+        function renderGridStatusAnggota() {
+            const wadah = document.getElementById('ua-grid');
+            if (!wadah) return;
+
+            const tampil = _gridBarisTampil();
+            const jumlahHal = Math.max(1, Math.ceil(tampil.length / UKURAN_HALAMAN_GRID));
+            if (_gridHalaman > jumlahHal) _gridHalaman = jumlahHal;
+            if (_gridHalaman < 1) _gridHalaman = 1;
+            const awal = (_gridHalaman - 1) * UKURAN_HALAMAN_GRID;
+            const potong = tampil.slice(awal, awal + UKURAN_HALAMAN_GRID);
+            const semua = potong.length > 0 && potong.every(r => _gridPilih.has(r._k));
+
+            const th = (huruf, nama, extra = '') => `<th class="sticky top-0 z-10 bg-slate-900 border border-slate-700 px-2 py-2 text-left font-semibold text-slate-300 ${extra}"><span class="text-[9px] text-slate-500 mr-1">${huruf}</span>${nama}</th>`;
+            const kepala = `<thead><tr>
+                <th class="sticky top-0 z-10 bg-slate-900 border border-slate-700 w-9 text-center"><input type="checkbox" ${semua ? 'checked' : ''} onchange="pilihSemuaHalamanGrid(this.checked)" class="cursor-pointer accent-cyan-500" title="Pilih semua di halaman ini"></th>
+                <th class="sticky top-0 z-10 bg-slate-900 border border-slate-700 w-10 text-center text-[10px] text-slate-500">#</th>
+                ${th('A', 'ID', 'min-w-[90px]')}${th('B', 'Nama Anggota', 'min-w-[170px]')}${th('C', 'Nama Staf', 'min-w-[170px]')}${th('D', 'Barcode', 'min-w-[110px]')}${th('E', 'Status Login', 'min-w-[120px]')}${th('F', 'Kendala Login', 'min-w-[170px]')}
+            </tr></thead>`;
+
+            const isi = potong.length
+                ? potong.map((r, i) => _htmlBarisGrid(r, awal + i + 1)).join('')
+                : `<tr><td colspan="8" class="text-center text-slate-500 italic text-xs py-10">${_gridFilter ? 'Tidak ada data yang cocok dengan pencarian.' : 'Belum ada data. Klik "Tambah Data" atau "Import File".'}</td></tr>`;
+
+            wadah.innerHTML = `<table class="w-full text-xs border-collapse min-w-[900px]">${kepala}<tbody>${isi}</tbody></table>`;
+
+            const set = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
+            set('ua-grid-info', tampil.length === 0 ? '0 baris' :
+                `Menampilkan ${awal + 1}–${awal + potong.length} dari ${tampil.length} baris${_gridFilter ? ' (hasil pencarian)' : ''}`);
+            set('ua-grid-hal', `${_gridHalaman} / ${jumlahHal}`);
+            const prev = document.getElementById('ua-grid-prev'), next = document.getElementById('ua-grid-next');
+            if (prev) prev.disabled = _gridHalaman <= 1;
+            if (next) next.disabled = _gridHalaman >= jumlahHal;
+            set('ua-grid-catatan', _statusAnggotaSampel
+                ? 'Ini masih data contoh. Menyimpan perubahan akan menjadikannya data asli; gunakan "Kosongkan Semua Data" di bawah untuk mulai dari kosong.' : '');
+
+            perbaruiBarPerubahanGrid();
+        }
+
+        function perbaruiBarPerubahanGrid() {
+            const c = _hitungPerubahanGrid();
+            const bar = document.getElementById('ua-bar-perubahan');
+            if (bar) bar.classList.toggle('hidden', c.total === 0);
+            const teks = document.getElementById('ua-teks-perubahan');
+            if (teks) teks.textContent = `${c.total} perubahan belum disimpan (${c.baru} baru, ${c.ubah} diubah, ${c.hapus} dihapus)`;
+            const simpan = document.getElementById('ua-btn-simpan-grid');
+            if (simpan) simpan.disabled = c.total === 0 || _gridSedangSimpan;
+            const hapus = document.getElementById('ua-btn-hapus-grid');
+            if (hapus) hapus.innerHTML = `<i class="fas fa-trash-alt"></i> Hapus Data${_gridPilih.size ? ` (${_gridPilih.size})` : ''}`;
+        }
+
+        function _pesanGridStatus(jenis, html) {
+            const box = document.getElementById('ua-grid-pesan');
+            if (!box) return;
+            const gaya = {
+                sukses: ['emerald', 'fa-check-circle'],
+                galat:  ['rose', 'fa-times-circle'],
+                info:   ['amber', 'fa-info-circle'],
+                proses: ['slate', 'fa-spinner fa-spin']
+            }[jenis];
+            box.classList.remove('hidden');
+            box.innerHTML = `<div class="bg-${gaya[0]}-500/10 border border-${gaya[0]}-500/30 text-${gaya[0]}-300 rounded-xl px-4 py-2.5 text-xs flex items-start gap-2">
+                <i class="fas ${gaya[1]} mt-0.5"></i><span class="flex-1">${html}</span></div>`;
+        }
+
+        function inisialisasiEventGridStatus() {
+            const w = document.getElementById('ua-grid');
+            if (!w || w._eventTerpasang) return;
+            w._eventTerpasang = true;
+
+            const tangani = e => {
+                const t = e.target;
+                if (!t || !t.dataset) return;
+                if (t.dataset.pilih !== undefined) {
+                    const k = Number(t.dataset.pilih);
+                    if (t.checked) _gridPilih.add(k); else _gridPilih.delete(k);
+                    perbaruiBarPerubahanGrid();
+                    return;
+                }
+                if (t.dataset.f && t.dataset.k) ubahSelGridStatus(t);
+            };
+            w.addEventListener('input', tangani);
+            w.addEventListener('change', tangani);
+
+            // Enter = pindah ke sel yang sama di baris bawah (seperti spreadsheet)
+            w.addEventListener('keydown', e => {
+                const t = e.target;
+                if (e.key !== 'Enter' || !t || t.tagName !== 'INPUT' || !t.dataset || !t.dataset.f) return;
+                e.preventDefault();
+                const tr = t.closest('tr');
+                const lanjut = tr && tr.nextElementSibling;
+                const el = lanjut && lanjut.querySelector(`[data-f="${t.dataset.f}"]`);
+                if (el && !el.disabled) el.focus();
+            });
+        }
+
+        function ubahSelGridStatus(el) {
+            const r = _gridCari(el.dataset.k);
+            if (!r) return;
+            const f = el.dataset.f;
+            r[f] = el.value;
+            if (r._galat && r._galat[f]) { delete r._galat[f]; el.style.cssText = ''; }
+
+            const tr = el.closest('tr');
+            if (f === 'statusLogin' && tr) {
+                const kd = tr.querySelector('[data-f="kendalaLogin"]');
+                if (r.statusLogin === 'Sudah Login') {
+                    r.kendalaLogin = '';
+                    if (kd) { kd.value = ''; kd.disabled = true; }
+                } else {
+                    if (!r.kendalaLogin) r.kendalaLogin = 'Lainnya';
+                    if (kd) { kd.disabled = false; kd.value = r.kendalaLogin; }
+                }
+            }
+            if (tr) {
+                tr.classList.remove('bg-amber-500/10', 'bg-emerald-500/10', 'bg-rose-500/10');
+                const w = _warnaBarisGrid(r);
+                if (w) tr.classList.add(w);
+            }
+            perbaruiBarPerubahanGrid();
+        }
+
+        function cariGridStatusAnggota(nilai) {
+            _gridFilter = nilai || '';
+            _gridHalaman = 1;
+            renderGridStatusAnggota();
+        }
+
+        function gantiHalamanGrid(delta) {
+            _gridHalaman += delta;
+            renderGridStatusAnggota();
+            const w = document.getElementById('ua-grid');
+            if (w) w.scrollTop = 0;
+        }
+
+        function pilihSemuaHalamanGrid(cek) {
+            const tampil = _gridBarisTampil();
+            const awal = (_gridHalaman - 1) * UKURAN_HALAMAN_GRID;
+            tampil.slice(awal, awal + UKURAN_HALAMAN_GRID).forEach(r => { if (cek) _gridPilih.add(r._k); else _gridPilih.delete(r._k); });
+            renderGridStatusAnggota();
+        }
+
+        function tambahBarisGrid() {
+            const r = {
+                _k: ++_gridSeq, id: '', namaAnggota: '', namaStaf: '',
+                barcode: 'Tidak Ada', statusLogin: 'Belum Login', kendalaLogin: 'Lainnya',
+                _baru: true, _hapus: false, _galat: null
+            };
+            _gridData.push(r);
+            _gridFilter = '';
+            const cari = document.getElementById('ua-grid-cari');
+            if (cari) cari.value = '';
+            _gridHalaman = 1;
+            renderGridStatusAnggota();
+            const w = document.getElementById('ua-grid');
+            if (w) {
+                w.scrollTop = 0;
+                const el = w.querySelector(`tr[data-rk="${r._k}"] [data-f="id"]`);
+                if (el) el.focus();
+            }
+        }
+
+        function hapusTerpilihGrid() {
+            if (_gridPilih.size === 0) {
+                _pesanGridStatus('info', 'Centang dulu baris yang mau dihapus pada kolom paling kiri tabel.');
+                return;
+            }
+            const terpilih = _gridData.filter(r => _gridPilih.has(r._k));
+            const semuaSudahDitandai = terpilih.every(r => r._hapus);   // klik lagi = batalkan tanda hapus
+            terpilih.forEach(r => {
+                if (r._baru) r._buang = true;
+                else r._hapus = !semuaSudahDitandai;
+            });
+            _gridData = _gridData.filter(r => !r._buang);
+            _gridPilih.clear();
+            renderGridStatusAnggota();
+        }
+
+        function batalkanPerubahanGrid() {
+            if (_hitungPerubahanGrid().total > 0 && !confirm('Batalkan semua perubahan yang belum disimpan?')) return;
+            bangunGridStatusAnggota();
+            _pesanGridStatus('info', 'Perubahan dibatalkan. Tabel dikembalikan ke data tersimpan.');
+        }
+
+        function bukaImportStatusAnggota() {
+            const d = document.getElementById('ua-import');
+            if (!d) return;
+            d.open = true;
+            d.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function simpanGridStatusAnggota() {
+            if (_gridSedangSimpan) return;
+
+            const aktif = _gridData.filter(r => !r._hapus);
+            const hitungId = {};
+            aktif.forEach(r => { const id = r.id.trim(); if (id) hitungId[id] = (hitungId[id] || 0) + 1; });
+
+            const kandidat = aktif.filter(r => r._baru ? !_barisBaruKosong(r) : _gridAsli[r._k] !== _sidikJariBaris(r));
+
+            // Validasi
+            const galat = [];
+            _gridData.forEach(r => { r._galat = null; });
+            kandidat.forEach(r => {
+                const e = {};
+                const id = r.id.trim();
+                if (!id) e.id = 'ID kosong';
+                else if (hitungId[id] > 1) e.id = 'ID sudah dipakai';
+                if (!r.namaStaf.trim()) e.namaStaf = 'nama staf belum dipilih';
+                if (Object.keys(e).length) {
+                    r._galat = e;
+                    galat.push(`${id || '(ID kosong)'}${r.namaAnggota ? ' (' + r.namaAnggota + ')' : ''}: ${Object.values(e).join(', ')}`);
+                }
+            });
+            if (galat.length) {
+                renderGridStatusAnggota();
+                _pesanGridStatus('galat', `<b>Belum bisa disimpan.</b> Perbaiki sel yang ditandai merah:<br>${galat.slice(0, 5).map(_escHtmlUpload).join('<br>')}${galat.length > 5 ? `<br>...dan ${galat.length - 5} lainnya` : ''}`);
+                return;
+            }
+
+            const idsHapus = _gridData.filter(r => r._hapus && !r._baru).map(r => r.id);
+            const baru = kandidat.filter(r => r._baru).length;
+            const diubah = kandidat.length - baru;
+            const rows = kandidat.map(r => ({
+                id: r.id.trim(),
+                namaAnggota: r.namaAnggota.trim() || '-',
+                namaStaf: r.namaStaf.trim(),
+                barcode: r.barcode,
+                statusLogin: r.statusLogin,
+                kendalaLogin: r.statusLogin === 'Sudah Login' ? '' : (r.kendalaLogin || 'Lainnya')
+            }));
+
+            if (idsHapus.length === 0 && rows.length === 0) {
+                _pesanGridStatus('info', 'Tidak ada perubahan untuk disimpan.');
+                return;
+            }
+            if (idsHapus.length > 0 && !confirm(`Hapus ${idsHapus.length} anggota${_pakaiServerStatusAnggota() ? ' untuk SEMUA user' : ''}? Tindakan ini tidak bisa dibatalkan.`)) return;
+
+            const ringkas = `${baru} ditambahkan, ${diubah} diperbarui, ${idsHapus.length} dihapus`;
+
+            if (!_pakaiServerStatusAnggota()) {
+                pastikanDataStatusAnggota();
+                const hapusSet = new Set(idsHapus);
+                const data = databaseStatusAnggotaStaf.filter(a => !hapusSet.has(String(a.id)));
+                const posisi = {};
+                data.forEach((a, i) => { posisi[String(a.id)] = i; });
+                rows.forEach(v => {
+                    if (v.id in posisi) data[posisi[v.id]] = v;
+                    else { posisi[v.id] = data.length; data.push(v); }
+                });
+                databaseStatusAnggotaStaf = data;
+                const ok = _simpanDanSegarkanStatusAnggota();
+                bangunGridStatusAnggota();
+                _pesanGridStatus(ok ? 'sukses' : 'info',
+                    `Perubahan disimpan: ${ringkas}. Total ${databaseStatusAnggotaStaf.length} anggota — sudah tampil di Status Anggota Staf.${ok ? '' : ' <b>Peringatan: gagal menyimpan ke browser.</b>'}`);
+                return;
+            }
+
+            // Mode server
+            _gridSedangSimpan = true;
+            perbaruiBarPerubahanGrid();
+            _pesanGridStatus('proses', 'Menyimpan perubahan ke server...');
+            let rantai = Promise.resolve();
+            if (idsHapus.length) rantai = rantai.then(() => kirimServerStatusAnggota({ action: 'hapusStatusAnggotaStaf', ids: idsHapus }));
+            if (rows.length)     rantai = rantai.then(() => kirimServerStatusAnggota({ action: 'tambahStatusAnggotaStaf', data: rows }));
+            rantai
+                .then(() => ambilDataServerStatusAnggota())
+                .then(() => {
+                    _gridSedangSimpan = false;
+                    tampilkanStatusAnggotaStaf();
+                    perbaruiInfoUpdateStatusAnggota();
+                    bangunGridStatusAnggota();
+                    _pesanGridStatus('sukses', `Perubahan disimpan: ${ringkas}. Total ${databaseStatusAnggotaStaf.length} anggota — sudah terlihat oleh semua user.`);
+                })
+                .catch(err => {
+                    console.error(err);
+                    _gridSedangSimpan = false;
+                    perbaruiBarPerubahanGrid();
+                    _pesanGridStatus('galat', `Gagal menyimpan: ${_escHtmlUpload(err.message)}. Perubahan di tabel belum hilang; coba simpan lagi (sebagian mungkin sudah tersimpan di server).`);
+                });
+        }
+
+
+        function unduhTemplateUpdateStatus() {
+            const isi = 'ID;Nama Anggota;Nama Staf;Barcode;Status Login;Kendala Login\r\n' +
+                `3001;Contoh Anggota 1;${listStaf[0].trim()};Ada;Sudah Login;\r\n` +
+                `3002;Contoh Anggota 2;${listStaf[1].trim()};Tidak Ada;Belum Login;Sudah Sepuh\r\n`;
+            const blob = new Blob(['\uFEFF' + isi], { type: 'text/csv;charset=utf-8;' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'template_status_anggota_staf.csv';
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            setTimeout(() => URL.revokeObjectURL(a.href), 1000);
         }
 
     </script>
