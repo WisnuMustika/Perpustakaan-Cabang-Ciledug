@@ -25,7 +25,7 @@
                 SELAMAT DATANG DI SISTEM INTERNAL
             </h1>
             <p class="text-slate-400 text-lg mb-8">
-                Database Cabang Ciledug 2026 | By : Wisnu Mustika Adhi | v 3.5.0 Cek Status MDISGO | Last Update : 12 Desember 2026
+                Database Cabang Ciledug 2026 | By : Wisnu Mustika Adhi | v 3.5.1 Cek Status MDISGO | Last Update : 14 Desember 2026
             </p>
             
             <button id="btn-mulai-akses" onclick="bukaMenuUtama(this)" class="cursor-pointer bg-gradient-to-r from-indigo-600 to-cyan-600 hover:from-indigo-500 hover:to-cyan-500 text-white font-semibold px-8 py-4 rounded-xl shadow-lg shadow-indigo-500/30 hover:shadow-indigo-500/50 transition-all transform hover:-translate-y-1 active:translate-y-0 text-lg">
@@ -346,7 +346,7 @@
                                     <i class="fas fa-id-card-alt text-cyan-400"></i> Status Anggota Staf
                                 </h4>
                                 <p class="text-slate-400 text-sm mb-2">
-                                    <span class="font-semibold text-slate-300">Fungsi:</span> Rekap jumlah staf, jumlah anggota, ketersediaan barcode, dan status login anggota per staf
+                                    <span class="font-semibold text-slate-300">Fungsi:</span> Rekap jumlah staf, jumlah anggota, ketersediaan barcode, dan status online anggota per staf
                                 </p>
                                 <p class="text-xs text-slate-500">📅 Update Sesuai Kebutuhan</p>
                             </div>
@@ -657,7 +657,7 @@
             <section id="content-db-status-anggota-staf" class="tab-content hidden animate-fade-in">
                 <header class="mb-6">
                     <h2 class="text-2xl font-bold text-slate-100 flex items-center gap-2"><i class="fas fa-id-card-alt text-cyan-400"></i> Status Anggota Staf</h2>
-                    <p class="text-slate-400 text-sm">Rekap Jumlah Anggota, Barcode, dan Status Login Setiap Staf</p>
+                    <p class="text-slate-400 text-sm">Rekap Jumlah Anggota, Barcode, dan Status Online Setiap Staf</p>
                 </header>
 
                 <div class="mb-6 flex flex-wrap items-center gap-3">
@@ -668,7 +668,7 @@
                 </div>
 
                 <!-- Ringkasan Total Keseluruhan -->
-                <div id="ringkasan-status-anggota" class="hidden mb-6 grid grid-cols-2 lg:grid-cols-4 gap-3">
+                <div id="ringkasan-status-anggota" class="hidden mb-6 grid grid-cols-2 lg:grid-cols-5 gap-3">
                     <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-3 text-center">
                         <div class="w-8 h-8 rounded-xl bg-indigo-500/15 text-indigo-400 flex items-center justify-center mx-auto mb-2">
                             <i class="fas fa-user-tie text-xs"></i>
@@ -697,19 +697,27 @@
                         <div class="w-8 h-8 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center mx-auto mb-2">
                             <i class="fas fa-sign-in-alt text-xs"></i>
                         </div>
-                        <p class="text-[10px] text-slate-400 leading-tight mb-1">Status Login</p>
-                        <p class="text-sm font-extrabold leading-tight"><span id="sa-login-sudah" class="text-emerald-400">0</span> <span class="text-[9px] font-normal text-slate-500">Login</span></p>
-                        <p class="text-sm font-extrabold leading-tight"><span id="sa-login-belum" class="text-rose-400">0</span> <span class="text-[9px] font-normal text-slate-500">Tidak Login</span></p>
+                        <p class="text-[10px] text-slate-400 leading-tight mb-1">Status Online</p>
+                        <p class="text-sm font-extrabold leading-tight"><span id="sa-login-sudah" class="text-emerald-400">0</span> <span class="text-[9px] font-normal text-slate-500">Online</span></p>
+                        <p class="text-sm font-extrabold leading-tight"><span id="sa-login-belum" class="text-rose-400">0</span> <span class="text-[9px] font-normal text-slate-500">Belum Online</span></p>
+                    </div>
+                    <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-3 text-center">
+                        <div class="w-8 h-8 rounded-xl bg-violet-500/15 text-violet-400 flex items-center justify-center mx-auto mb-2">
+                            <i class="fas fa-mobile-alt text-xs"></i>
+                        </div>
+                        <p class="text-[10px] text-slate-400 leading-tight mb-1">Status Pemakaian</p>
+                        <p class="text-sm font-extrabold leading-tight"><span id="sa-pakai-sudah" class="text-emerald-400">0</span> <span class="text-[9px] font-normal text-slate-500">Sudah Pakai</span></p>
+                        <p class="text-sm font-extrabold leading-tight"><span id="sa-pakai-belum" class="text-rose-400">0</span> <span class="text-[9px] font-normal text-slate-500">Belum Pakai</span></p>
                     </div>
                 </div>
 
-                <!-- Kendala Belum Login (total semua staf) -->
+                <!-- Kendala Belum Online (total semua staf) -->
                 <div id="ringkasan-kendala-login" class="hidden mb-6 bg-slate-900/70 border border-slate-800 rounded-2xl p-4">
                     <div class="flex items-center gap-2 mb-3">
                         <div class="w-8 h-8 rounded-xl bg-rose-500/15 text-rose-400 flex items-center justify-center">
                             <i class="fas fa-exclamation-circle text-xs"></i>
                         </div>
-                        <p class="text-sm font-bold text-slate-200">Kendala Belum Login</p>
+                        <p class="text-sm font-bold text-slate-200">Kendala Belum Online</p>
                         <span id="sa-kendala-total" class="ml-auto text-xs bg-slate-900 px-2 py-1 rounded-lg border border-slate-800 font-mono text-rose-400 font-semibold">0 Anggota</span>
                     </div>
                     <div id="sa-kendala-daftar" class="grid grid-cols-2 lg:grid-cols-5 gap-3"></div>
@@ -892,6 +900,9 @@
                     </button>
                     <button onclick="bukaImportStatusAnggota()" class="cursor-pointer bg-slate-800 hover:bg-slate-700 text-slate-300 font-medium text-xs px-4 py-2 rounded-xl transition-all flex items-center gap-2">
                         <i class="fas fa-file-import"></i> Import File
+                    </button>
+                    <button onclick="unduhDataStatusAnggota()" class="cursor-pointer bg-slate-800 hover:bg-slate-700 text-slate-300 font-medium text-xs px-4 py-2 rounded-xl transition-all flex items-center gap-2">
+                        <i class="fas fa-file-download"></i> Download File
                     </button>
                     <div class="relative flex-1 min-w-[160px] sm:max-w-xs ml-auto">
                         <i class="fas fa-search absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 text-xs"></i>
@@ -3528,15 +3539,15 @@
         // FITUR MANDIRI: SUB MENU STATUS ANGGOTA STAF
         // TAMPILAN CONTOH: saat ini memakai DATA CONTOH (dibuat otomatis di browser),
         // belum terhubung ke Google Spreadsheet/GS. Satu baris = satu anggota:
-        //   { id, namaAnggota, namaStaf, barcode, statusLogin, kendalaLogin }
-        //   kendalaLogin: alasan belum login (kosong jika sudah login)
+        //   { id, namaAnggota, namaStaf, barcode, statusLogin, kendalaLogin, statusPakai }
+        //   kendalaLogin: alasan belum online (kosong jika sedang online)
         //   barcode     : "Ada" / "Tidak Ada"
-        //   statusLogin : "Sudah Login" / "Belum Login"
+        //   statusLogin : "Sedang Online" / "Belum Online"
         // Nanti cukup ganti isi buatDataContohStatusAnggota() dengan data asli.
         // =========================================================================
         let databaseStatusAnggotaStaf = [];
 
-        // Kategori kendala untuk anggota yang belum login
+        // Kategori kendala untuk anggota yang belum online
         const KATEGORI_KENDALA_LOGIN = [
             { nama: "Sudah Sepuh",           ikon: "fa-user-clock" },
             { nama: "Tidak Punya HP",        ikon: "fa-phone-slash" },
@@ -3549,11 +3560,29 @@
             return String(v ?? "").toLowerCase().replace(/\s+/g, ' ').trim();
         }
 
-        // true = "ada"/"sudah login"; kosong atau diawali tidak/belum/no/0/-/false = false
+        // true = "ada"/"sedang online"; kosong atau diawali tidak/belum/no/0/-/false = false
         function _statusPositifAnggota(v) {
             const t = _normNamaStatusAnggota(v);
             if (!t) return false;
             return !/^(tidak|belum|no|0|-|false|kosong)/.test(t);
+        }
+
+        // Status Pemakaian: "Sudah Pakai" / "Belum Pakai" (data lama tanpa kolom ini otomatis = Belum Pakai)
+        function _normStatusPakai(v) {
+            return _statusPositifAnggota(v) ? 'Sudah Pakai' : 'Belum Pakai';
+        }
+
+        // Cadangan status pemakaian di browser ini (dipakai bila server belum menyimpan kolom Status Pemakaian)
+        const KUNCI_OVERLAY_PAKAI = 'komida_status_pakai_overlay_v1';
+        function _ambilOverlayPakai() {
+            try { return JSON.parse(localStorage.getItem(KUNCI_OVERLAY_PAKAI) || '{}') || {}; } catch (e) { return {}; }
+        }
+        function _simpanOverlayPakai(rows) {
+            try {
+                const o = _ambilOverlayPakai();
+                rows.forEach(r => { o[String(r.id)] = _normStatusPakai(r.statusPakai); });
+                localStorage.setItem(KUNCI_OVERLAY_PAKAI, JSON.stringify(o));
+            } catch (e) { /* abaikan */ }
         }
 
         // Data contoh tetap (deterministik): hasilnya sama setiap kali dibuka
@@ -3583,8 +3612,9 @@
                         namaAnggota: "Anggota " + noUrut,
                         namaStaf: staf,
                         barcode: acak() < peluangBarcode ? "Ada" : "Tidak Ada",
-                        statusLogin: sudahLogin ? "Sudah Login" : "Belum Login",
-                        kendalaLogin: kendala
+                        statusLogin: sudahLogin ? "Sedang Online" : "Belum Online",
+                        kendalaLogin: kendala,
+                        statusPakai: acak() < 0.5 ? "Sudah Pakai" : "Belum Pakai"
                     });
                     noUrut++;
                 }
@@ -3626,7 +3656,7 @@
             // Hitung statistik per staf (nama dicocokkan tanpa peduli huruf besar/kecil & spasi)
             const statistik = {};
             listStaf.forEach(staf => {
-                statistik[_normNamaStatusAnggota(staf)] = { anggota: 0, barcodeAda: 0, barcodeTidak: 0, loginSudah: 0, loginBelum: 0, kendala: {} };
+                statistik[_normNamaStatusAnggota(staf)] = { anggota: 0, barcodeAda: 0, barcodeTidak: 0, loginSudah: 0, loginBelum: 0, pakaiSudah: 0, pakaiBelum: 0, kendala: {} };
             });
 
             databaseStatusAnggotaStaf.forEach(item => {
@@ -3634,6 +3664,7 @@
                 if (!s) return;
                 s.anggota++;
                 if (_statusPositifAnggota(item.barcode)) s.barcodeAda++; else s.barcodeTidak++;
+                if (_statusPositifAnggota(item.statusPakai)) s.pakaiSudah++; else s.pakaiBelum++;
                 if (_statusPositifAnggota(item.statusLogin)) {
                     s.loginSudah++;
                 } else {
@@ -3644,7 +3675,7 @@
             });
 
             let htmlCard = "";
-            const grand = { anggota: 0, barcodeAda: 0, barcodeTidak: 0, loginSudah: 0, loginBelum: 0 };
+            const grand = { anggota: 0, barcodeAda: 0, barcodeTidak: 0, loginSudah: 0, loginBelum: 0, pakaiSudah: 0, pakaiBelum: 0 };
             const grandKendala = {};
 
             listStaf.forEach(staf => {
@@ -3661,6 +3692,7 @@
                             </div>`).join('');
 
                 const persenLogin = s.anggota > 0 ? Math.round((s.loginSudah / s.anggota) * 100) : 0;
+                const persenPakai = s.anggota > 0 ? Math.round((s.pakaiSudah / s.anggota) * 100) : 0;
 
                 htmlCard += `
                     <div class="bg-gradient-to-b from-slate-950 to-slate-900 border border-slate-800 hover:border-slate-700/80 rounded-2xl p-5 shadow-xl shadow-slate-950/20 transition-all group animate-fade-in">
@@ -3674,7 +3706,10 @@
                                     <p class="text-[11px] text-slate-500 font-medium tracking-wide">Staf Lapang</p>
                                 </div>
                             </div>
-                            <span class="text-xs bg-slate-900 px-2 py-1 rounded-lg border border-slate-800 font-mono text-slate-400 font-semibold">${persenLogin}% Login</span>
+                            <div class="flex flex-col items-end gap-1">
+                                <span class="text-xs bg-slate-900 px-2 py-1 rounded-lg border border-slate-800 font-mono text-slate-400 font-semibold">${persenLogin}% Online</span>
+                                <span class="text-xs bg-slate-900 px-2 py-1 rounded-lg border border-slate-800 font-mono text-slate-400 font-semibold">${persenPakai}% Pakai</span>
+                            </div>
                         </div>
 
                         <div class="grid grid-cols-2 gap-3 text-xs">
@@ -3691,17 +3726,25 @@
                                 <span class="text-base font-extrabold text-rose-400">${s.barcodeTidak}</span>
                             </div>
                             <div class="bg-slate-900/60 p-2.5 rounded-xl border border-slate-900">
-                                <span class="text-slate-400 block mb-0.5"><i class="fas fa-sign-in-alt mr-1 opacity-60"></i>Sudah Login</span>
+                                <span class="text-slate-400 block mb-0.5"><i class="fas fa-sign-in-alt mr-1 opacity-60"></i>Sedang Online</span>
                                 <span class="text-base font-extrabold text-emerald-400">${s.loginSudah}</span>
                             </div>
                             <div class="bg-slate-900/60 p-2.5 rounded-xl border border-slate-900">
-                                <span class="text-slate-400 block mb-0.5"><i class="fas fa-sign-in-alt mr-1 opacity-60"></i>Belum Login</span>
+                                <span class="text-slate-400 block mb-0.5"><i class="fas fa-sign-in-alt mr-1 opacity-60"></i>Belum Online</span>
                                 <span class="text-base font-extrabold text-rose-400">${s.loginBelum}</span>
+                            </div>
+                            <div class="bg-slate-900/60 p-2.5 rounded-xl border border-slate-900">
+                                <span class="text-slate-400 block mb-0.5"><i class="fas fa-mobile-alt mr-1 opacity-60"></i>Sudah Pakai</span>
+                                <span class="text-base font-extrabold text-emerald-400">${s.pakaiSudah}</span>
+                            </div>
+                            <div class="bg-slate-900/60 p-2.5 rounded-xl border border-slate-900">
+                                <span class="text-slate-400 block mb-0.5"><i class="fas fa-mobile-alt mr-1 opacity-60"></i>Belum Pakai</span>
+                                <span class="text-base font-extrabold text-rose-400">${s.pakaiBelum}</span>
                             </div>
                         </div>
 
                         <div class="space-y-2 border-t border-slate-800/60 mt-4 pt-3 text-xs">
-                            <p class="text-slate-300 font-semibold mb-1"><i class="fas fa-exclamation-circle text-rose-400 mr-1"></i>Kendala Belum Login</p>
+                            <p class="text-slate-300 font-semibold mb-1"><i class="fas fa-exclamation-circle text-rose-400 mr-1"></i>Kendala Belum Online</p>
                             ${barisKendala || `<p class="text-slate-500 italic">Tidak ada kendala 🎉</p>`}
                         </div>
                     </div>`;
@@ -3715,9 +3758,11 @@
             document.getElementById('sa-barcode-tidak').textContent  = grand.barcodeTidak;
             document.getElementById('sa-login-sudah').textContent    = grand.loginSudah;
             document.getElementById('sa-login-belum').textContent    = grand.loginBelum;
+            document.getElementById('sa-pakai-sudah').textContent    = grand.pakaiSudah;
+            document.getElementById('sa-pakai-belum').textContent    = grand.pakaiBelum;
             document.getElementById('ringkasan-status-anggota').classList.remove('hidden');
 
-            // Ringkasan kendala belum login (semua staf)
+            // Ringkasan kendala belum online (semua staf)
             document.getElementById('sa-kendala-total').textContent = grand.loginBelum + ' Anggota';
             document.getElementById('sa-kendala-daftar').innerHTML = KATEGORI_KENDALA_LOGIN.map(k => `
                 <div class="bg-slate-950/60 border border-slate-800 rounded-xl p-3 text-center">
@@ -3748,8 +3793,9 @@
             namaAnggota:  ['namaanggota', 'nama', 'clientname', 'namaklien', 'anggota'],
             namaStaf:     ['namastaf', 'staf', 'staff', 'namastaff', 'petugas'],
             barcode:      ['barcode', 'kodebarcode'],
-            statusLogin:  ['statuslogin', 'login', 'statusloginanggota'],
-            kendalaLogin: ['kendalalogin', 'kendalabelumlogin', 'kendala', 'alasanbelumlogin', 'alasan']
+            statusLogin:  ['statusonline', 'online', 'statuslogin', 'login', 'statusloginanggota'],
+            statusPakai:  ['statuspemakaian', 'statuspakai', 'pemakaian', 'pakai'],
+            kendalaLogin: ['kendalabelumonline', 'kendalaonline', 'alasanbelumonline', 'kendalalogin', 'kendalabelumlogin', 'kendala', 'alasanbelumlogin', 'alasan']
         };
 
         function _kunciHeaderUpload(h) {
@@ -3832,8 +3878,8 @@
             document.getElementById('ua-opsi-hapus').className  = mode === 'hapus'  ? aktifHapus  : nonaktif;
 
             document.getElementById('ua-petunjuk').innerHTML = mode === 'tambah'
-                ? `<b class="text-slate-300">Kolom wajib:</b> ID, Nama Staf, Barcode (Ada / Tidak Ada), Status Login (Sudah Login / Belum Login).<br>
-                   <b class="text-slate-300">Kolom opsional:</b> Nama Anggota, Kendala Login (diisi jika belum login).<br>
+                ? `<b class="text-slate-300">Kolom wajib:</b> ID, Nama Staf, Barcode (Ada / Tidak Ada), Status Online (Sedang Online / Belum Online).<br>
+                   <b class="text-slate-300">Kolom opsional:</b> Nama Anggota, Kendala Belum Online (diisi jika belum online), Status Pemakaian (Sudah Pakai / Belum Pakai; jika kosong, data lama dipertahankan).<br>
                    Jika ID sudah ada, datanya <b>diperbarui</b>; jika belum ada, <b>ditambahkan</b>. Data contoh otomatis diganti oleh data upload pertama.`
                 : `<b class="text-slate-300">Kolom wajib:</b> hanya ID anggota. Kolom lain di dalam file diabaikan.<br>
                    Anggota dengan ID yang ada di file akan <b>dihapus</b> dari Status Anggota Staf.`;
@@ -3934,7 +3980,7 @@
             const KATA_KUNCI_KOLOM = {
                 namaStaf: ['staf', 'staff', 'petugas', 'pegawai'],
                 barcode: ['barcode'],
-                statusLogin: ['login']
+                statusLogin: ['online', 'login']
             };
             Object.keys(KATA_KUNCI_KOLOM).forEach(f => {
                 if (peta[f]) return;
@@ -3947,7 +3993,7 @@
             });
 
             const wajib = mode === 'hapus' ? ['id'] : ['id', 'namaStaf', 'barcode', 'statusLogin'];
-            const labelKolom = { id: 'ID', namaStaf: 'Nama Staf', barcode: 'Barcode', statusLogin: 'Status Login' };
+            const labelKolom = { id: 'ID', namaStaf: 'Nama Staf', barcode: 'Barcode', statusLogin: 'Status Online' };
             hasil.kolomHilang = wajib.filter(f => !peta[f]).map(f => labelKolom[f]);
             if (hasil.kolomHilang.length) return hasil;
 
@@ -3955,6 +4001,8 @@
             listStaf.forEach(n => { stafResmi[_normNamaStatusAnggota(n)] = n.trim(); });
 
             const idx = {};   // id -> posisi di hasil.valid
+            const dataAda = {};
+            databaseStatusAnggotaStaf.forEach(a => { dataAda[String(a.id)] = a; });
             objs.forEach((o, i) => {
                 const val = f => peta[f] ? String(o[peta[f]] ?? '').trim() : '';
                 if (Object.values(o).every(v => String(v ?? '').trim() === '')) return;   // baris kosong
@@ -3980,8 +4028,11 @@
                         namaAnggota: val('namaAnggota') || '-',
                         namaStaf: staf,
                         barcode: _statusPositifAnggota(val('barcode')) ? 'Ada' : 'Tidak Ada',
-                        statusLogin: sudahLogin ? 'Sudah Login' : 'Belum Login',
-                        kendalaLogin: kendala
+                        statusLogin: sudahLogin ? 'Sedang Online' : 'Belum Online',
+                        kendalaLogin: kendala,
+                        // kolom Status Pemakaian opsional: bila tidak ada di file, nilai lama dipertahankan
+                        statusPakai: peta.statusPakai ? _normStatusPakai(val('statusPakai'))
+                                   : (dataAda[id] ? _normStatusPakai(dataAda[id].statusPakai) : 'Belum Pakai')
                     };
                 }
 
@@ -4049,8 +4100,8 @@
                 const diperbarui = h.valid.filter(v => (v.id in adaDi) && !_statusAnggotaSampel).length;
                 const baru = h.valid.length - diperbarui;
                 ringkasan = `<span class="text-emerald-400 font-bold">${baru}</span> akan ditambahkan, <span class="text-amber-400 font-bold">${diperbarui}</span> akan diperbarui`;
-                kolomTabel = ['ID', 'Nama Anggota', 'Staf', 'Barcode', 'Login', 'Kendala'];
-                barisTabel = h.valid.slice(0, 5).map(v => [v.id, v.namaAnggota, v.namaStaf, v.barcode, v.statusLogin, v.kendalaLogin || '-']);
+                kolomTabel = ['ID', 'Nama Anggota', 'Staf', 'Barcode', 'Online', 'Kendala', 'Pakai'];
+                barisTabel = h.valid.slice(0, 5).map(v => [v.id, v.namaAnggota, v.namaStaf, v.barcode, v.statusLogin, v.kendalaLogin || '-', v.statusPakai]);
             } else {
                 const ditemukan = h.valid.filter(v => v.id in adaDi).length;
                 ringkasan = `<span class="text-rose-400 font-bold">${ditemukan}</span> akan dihapus, <span class="text-slate-400 font-bold">${h.valid.length - ditemukan}</span> ID tidak ditemukan`;
@@ -4184,7 +4235,11 @@
                 .then(r => r.json())
                 .then(res => {
                     if (res.status !== "success") throw new Error(res.message || "Gagal memuat data.");
-                    databaseStatusAnggotaStaf = res.data || [];
+                    const overlay = _ambilOverlayPakai();
+                    databaseStatusAnggotaStaf = (res.data || []).map(a => {
+                        a.statusPakai = _normStatusPakai(a.statusPakai || overlay[String(a.id)]);
+                        return a;
+                    });
                     _statusAnggotaSampel = false;
                     _statusAnggotaDiupdate = res.updated || null;
                     _statusAnggotaSiap = true;
@@ -4231,6 +4286,7 @@
 
             if (mode === 'tambah') {
                 payload = { action: 'tambahStatusAnggotaStaf', data: h.valid };
+                _simpanOverlayPakai(h.valid);
             } else {
                 const adaDi = new Set(databaseStatusAnggotaStaf.map(a => String(a.id)));
                 const ditemukan = h.valid.filter(v => adaDi.has(v.id)).length;
@@ -4297,7 +4353,7 @@
         const _gridPilih = new Set();  // _k baris yang dicentang
 
         function _sidikJariBaris(r) {
-            return [r.id, r.namaAnggota, r.namaStaf, r.barcode, r.statusLogin, r.kendalaLogin].join('\u0001');
+            return [r.id, r.namaAnggota, r.namaStaf, r.barcode, r.statusLogin, r.kendalaLogin, r.statusPakai].join('\u0001');
         }
 
         function _barisBaruKosong(r) {
@@ -4334,8 +4390,9 @@
                     namaAnggota: String(a.namaAnggota ?? ''),
                     namaStaf: resmi[_normNamaStatusAnggota(staf)] || staf,
                     barcode: _statusPositifAnggota(a.barcode) ? 'Ada' : 'Tidak Ada',
-                    statusLogin: sudah ? 'Sudah Login' : 'Belum Login',
+                    statusLogin: sudah ? 'Sedang Online' : 'Belum Online',
                     kendalaLogin: sudah ? '' : (KATEGORI_KENDALA_LOGIN.some(k => k.nama === a.kendalaLogin) ? a.kendalaLogin : 'Lainnya'),
+                    statusPakai: _normStatusPakai(a.statusPakai),
                     _baru: false, _hapus: false, _galat: null
                 };
                 _gridAsli[r._k] = _sidikJariBaris(r);
@@ -4349,7 +4406,7 @@
             const q = _normNamaStatusAnggota(_gridFilter);
             const baru = _gridData.filter(r => r._baru).reverse();   // baris baru selalu di atas
             const lama = _gridData.filter(r => !r._baru).filter(r =>
-                !q || [r.id, r.namaAnggota, r.namaStaf, r.barcode, r.statusLogin, r.kendalaLogin]
+                !q || [r.id, r.namaAnggota, r.namaStaf, r.barcode, r.statusLogin, r.kendalaLogin, r.statusPakai]
                     .some(v => _normNamaStatusAnggota(v).includes(q)));
             return baru.concat(lama);
         }
@@ -4380,11 +4437,15 @@
                 ${['Ada', 'Tidak Ada'].map(o => `<option value="${o}" ${o === r.barcode ? 'selected' : ''} ${_STYLE_OPSI_GRID}>${o}</option>`).join('')}
             </select>`;
             const selLogin = `<select ${attr('statusLogin')} ${dis} class="${_KELAS_SEL_GRID}">
-                ${['Sudah Login', 'Belum Login'].map(o => `<option value="${o}" ${o === r.statusLogin ? 'selected' : ''} ${_STYLE_OPSI_GRID}>${o}</option>`).join('')}
+                ${['Sedang Online', 'Belum Online'].map(o => `<option value="${o}" ${o === r.statusLogin ? 'selected' : ''} ${_STYLE_OPSI_GRID}>${o}</option>`).join('')}
             </select>`;
-            const selKendala = `<select ${attr('kendalaLogin')} ${(dis || r.statusLogin === 'Sudah Login') ? 'disabled' : ''} class="${_KELAS_SEL_GRID}">
+            const selKendala = `<select ${attr('kendalaLogin')} ${(dis || r.statusLogin === 'Sedang Online') ? 'disabled' : ''} class="${_KELAS_SEL_GRID}">
                 <option value="" ${_STYLE_OPSI_GRID}>-</option>
                 ${KATEGORI_KENDALA_LOGIN.map(k => `<option value="${_escHtmlUpload(k.nama)}" ${k.nama === r.kendalaLogin ? 'selected' : ''} ${_STYLE_OPSI_GRID}>${_escHtmlUpload(k.nama)}</option>`).join('')}
+            </select>`;
+
+            const selPakai = `<select ${attr('statusPakai')} ${dis} class="${_KELAS_SEL_GRID}">
+                ${['Sudah Pakai', 'Belum Pakai'].map(o => `<option value="${o}" ${o === r.statusPakai ? 'selected' : ''} ${_STYLE_OPSI_GRID}>${o}</option>`).join('')}
             </select>`;
 
             const sel = 'border border-slate-800 p-0';
@@ -4401,6 +4462,7 @@
                 <td class="${sel}">${selBarcode}</td>
                 <td class="${sel}">${selLogin}</td>
                 <td class="${sel}">${selKendala}</td>
+                <td class="${sel}">${selPakai}</td>
             </tr>`;
         }
 
@@ -4420,14 +4482,14 @@
             const kepala = `<thead><tr>
                 <th class="sticky top-0 z-10 bg-slate-900 border border-slate-700 w-9 text-center"><input type="checkbox" ${semua ? 'checked' : ''} onchange="pilihSemuaHalamanGrid(this.checked)" class="cursor-pointer accent-cyan-500" title="Pilih semua di halaman ini"></th>
                 <th class="sticky top-0 z-10 bg-slate-900 border border-slate-700 w-10 text-center text-[10px] text-slate-500">#</th>
-                ${th('A', 'ID', 'min-w-[90px]')}${th('B', 'Nama Anggota', 'min-w-[170px]')}${th('C', 'Nama Staf', 'min-w-[170px]')}${th('D', 'Barcode', 'min-w-[110px]')}${th('E', 'Status Login', 'min-w-[120px]')}${th('F', 'Kendala Login', 'min-w-[170px]')}
+                ${th('A', 'ID', 'min-w-[90px]')}${th('B', 'Nama Anggota', 'min-w-[170px]')}${th('C', 'Nama Staf', 'min-w-[170px]')}${th('D', 'Barcode', 'min-w-[110px]')}${th('E', 'Status Online', 'min-w-[120px]')}${th('F', 'Kendala Belum Online', 'min-w-[170px]')}${th('G', 'Status Pemakaian', 'min-w-[150px]')}
             </tr></thead>`;
 
             const isi = potong.length
                 ? potong.map((r, i) => _htmlBarisGrid(r, awal + i + 1)).join('')
-                : `<tr><td colspan="8" class="text-center text-slate-500 italic text-xs py-10">${_gridFilter ? 'Tidak ada data yang cocok dengan pencarian.' : 'Belum ada data. Klik "Tambah Data" atau "Import File".'}</td></tr>`;
+                : `<tr><td colspan="9" class="text-center text-slate-500 italic text-xs py-10">${_gridFilter ? 'Tidak ada data yang cocok dengan pencarian.' : 'Belum ada data. Klik "Tambah Data" atau "Import File".'}</td></tr>`;
 
-            wadah.innerHTML = `<table class="w-full text-xs border-collapse min-w-[900px]">${kepala}<tbody>${isi}</tbody></table>`;
+            wadah.innerHTML = `<table class="w-full text-xs border-collapse min-w-[1050px]">${kepala}<tbody>${isi}</tbody></table>`;
 
             const set = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
             set('ua-grid-info', tampil.length === 0 ? '0 baris' :
@@ -4509,7 +4571,7 @@
             const tr = el.closest('tr');
             if (f === 'statusLogin' && tr) {
                 const kd = tr.querySelector('[data-f="kendalaLogin"]');
-                if (r.statusLogin === 'Sudah Login') {
+                if (r.statusLogin === 'Sedang Online') {
                     r.kendalaLogin = '';
                     if (kd) { kd.value = ''; kd.disabled = true; }
                 } else {
@@ -4548,7 +4610,7 @@
         function tambahBarisGrid() {
             const r = {
                 _k: ++_gridSeq, id: '', namaAnggota: '', namaStaf: '',
-                barcode: 'Tidak Ada', statusLogin: 'Belum Login', kendalaLogin: 'Lainnya',
+                barcode: 'Tidak Ada', statusLogin: 'Belum Online', kendalaLogin: 'Lainnya', statusPakai: 'Belum Pakai',
                 _baru: true, _hapus: false, _galat: null
             };
             _gridData.push(r);
@@ -4632,7 +4694,8 @@
                 namaStaf: r.namaStaf.trim(),
                 barcode: r.barcode,
                 statusLogin: r.statusLogin,
-                kendalaLogin: r.statusLogin === 'Sudah Login' ? '' : (r.kendalaLogin || 'Lainnya')
+                kendalaLogin: r.statusLogin === 'Sedang Online' ? '' : (r.kendalaLogin || 'Lainnya'),
+                statusPakai: _normStatusPakai(r.statusPakai)
             }));
 
             if (idsHapus.length === 0 && rows.length === 0) {
@@ -4667,7 +4730,7 @@
             _pesanGridStatus('proses', 'Menyimpan perubahan ke server...');
             let rantai = Promise.resolve();
             if (idsHapus.length) rantai = rantai.then(() => kirimServerStatusAnggota({ action: 'hapusStatusAnggotaStaf', ids: idsHapus }));
-            if (rows.length)     rantai = rantai.then(() => kirimServerStatusAnggota({ action: 'tambahStatusAnggotaStaf', data: rows }));
+            if (rows.length)     { _simpanOverlayPakai(rows); rantai = rantai.then(() => kirimServerStatusAnggota({ action: 'tambahStatusAnggotaStaf', data: rows })); }
             rantai
                 .then(() => ambilDataServerStatusAnggota())
                 .then(() => {
@@ -4686,10 +4749,39 @@
         }
 
 
+        // Download seluruh data Status Anggota Staf (data tersimpan) sebagai CSV; bisa langsung di-import lagi
+        function unduhDataStatusAnggota() {
+            pastikanDataStatusAnggota();
+            if (!databaseStatusAnggotaStaf.length) { alert('Belum ada data untuk diunduh.'); return; }
+            const q = v => {
+                const t = String(v ?? '');
+                return /[;"\r\n]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t;
+            };
+            const baris = ['ID;Nama Anggota;Nama Staf;Barcode;Status Online;Kendala Belum Online;Status Pemakaian'];
+            databaseStatusAnggotaStaf.forEach(a => {
+                const online = _statusPositifAnggota(a.statusLogin);
+                baris.push([
+                    a.id, a.namaAnggota, a.namaStaf,
+                    _statusPositifAnggota(a.barcode) ? 'Ada' : 'Tidak Ada',
+                    online ? 'Sedang Online' : 'Belum Online',
+                    online ? '' : (a.kendalaLogin || 'Lainnya'),
+                    _normStatusPakai(a.statusPakai)
+                ].map(q).join(';'));
+            });
+            const blob = new Blob(['\uFEFF' + baris.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'status_anggota_staf_' + new Date().toISOString().slice(0, 10) + '.csv';
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+        }
+
         function unduhTemplateUpdateStatus() {
-            const isi = 'ID;Nama Anggota;Nama Staf;Barcode;Status Login;Kendala Login\r\n' +
-                `3001;Contoh Anggota 1;${listStaf[0].trim()};Ada;Sudah Login;\r\n` +
-                `3002;Contoh Anggota 2;${listStaf[1].trim()};Tidak Ada;Belum Login;Sudah Sepuh\r\n`;
+            const isi = 'ID;Nama Anggota;Nama Staf;Barcode;Status Online;Kendala Belum Online;Status Pemakaian\r\n' +
+                `3001;Contoh Anggota 1;${listStaf[0].trim()};Ada;Sedang Online;;Sudah Pakai\r\n` +
+                `3002;Contoh Anggota 2;${listStaf[1].trim()};Tidak Ada;Belum Online;Sudah Sepuh;Belum Pakai\r\n`;
             const blob = new Blob(['\uFEFF' + isi], { type: 'text/csv;charset=utf-8;' });
             const a = document.createElement('a');
             a.href = URL.createObjectURL(blob);
