@@ -25,7 +25,7 @@
                 SELAMAT DATANG DI SISTEM INTERNAL
             </h1>
             <p class="text-slate-400 text-lg mb-8">
-                Database Cabang Ciledug 2026 | By : Wisnu Mustika Adhi | v 3.5.1 Cek Status MDISGO | Last Update : 14 Desember 2026
+                Database Cabang Ciledug 2026 | By : Wisnu Mustika Adhi | v 3.5.2 Log Akses dan Update Nama Staf | Last Update : 21 Desember 2026
             </p>
             
             <button id="btn-mulai-akses" onclick="bukaMenuUtama(this)" class="cursor-pointer bg-gradient-to-r from-indigo-600 to-cyan-600 hover:from-indigo-500 hover:to-cyan-500 text-white font-semibold px-8 py-4 rounded-xl shadow-lg shadow-indigo-500/30 hover:shadow-indigo-500/50 transition-all transform hover:-translate-y-1 active:translate-y-0 text-lg">
@@ -132,6 +132,9 @@
                             </button>
                             <button onclick="gantiTab('mis-update-status-anggota')" id="btn-mis-update-status-anggota" class="sub-tab-btn w-full flex items-center gap-2 px-3 py-2 text-sm rounded-lg text-left text-slate-400 hover:text-slate-200 transition-all cursor-pointer">
                                 <i class="fas fa-file-upload text-[10px] w-4 text-center"></i> Update Status Anggota Staf
+                            </button>
+                            <button onclick="gantiTab('mis-log-akses')" id="btn-mis-log-akses" class="sub-tab-btn w-full flex items-center gap-2 px-3 py-2 text-sm rounded-lg text-left text-slate-400 hover:text-slate-200 transition-all cursor-pointer">
+                                <i class="fas fa-shield-alt text-[10px] w-4 text-center"></i> Log Akses
                             </button>
                         </div>
                     </div>
@@ -862,6 +865,63 @@
             </section>
 
             <!-- SUB MENU MIS: Update Status Anggota Staf -->
+            <section id="content-mis-log-akses" class="tab-content hidden animate-fade-in">
+                <header class="mb-6 border-b border-slate-800 pb-4">
+                    <h2 class="text-2xl font-bold text-slate-100 flex items-center gap-2"><i class="fas fa-shield-alt text-amber-400"></i> Log Akses</h2>
+                    <p class="text-slate-400 text-sm">Daftar perangkat yang pernah login. Satu perangkat hanya tercatat satu kali; login berikutnya hanya memperbarui Waktu Login. Isi Nama Staf dan atur Status Akses langsung di tabel (tersimpan otomatis).</p>
+                </header>
+
+                <div id="la-banner" class="hidden mb-4 bg-amber-950/40 border border-amber-800/50 rounded-2xl p-4 text-sm text-amber-300">
+                    <i class="fas fa-exclamation-triangle mr-1"></i> <b>URL_LOG_AKSES</b> belum diisi, jadi data hanya tersimpan di browser ini. Deploy <code class="bg-slate-900 px-1 rounded">Code_LogAkses.gs</code> lalu tempel URL-nya ke konstanta <code class="bg-slate-900 px-1 rounded">URL_LOG_AKSES</code> agar log dari semua HP terkumpul.
+                </div>
+
+                <div class="grid grid-cols-3 gap-3 mb-6">
+                    <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-3 text-center">
+                        <p class="text-[10px] text-slate-400 mb-1">Total Perangkat</p>
+                        <p id="la-total" class="text-xl font-extrabold text-cyan-400">0</p>
+                    </div>
+                    <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-3 text-center">
+                        <p class="text-[10px] text-slate-400 mb-1">Diizinkan</p>
+                        <p id="la-izin" class="text-xl font-extrabold text-emerald-400">0</p>
+                    </div>
+                    <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-3 text-center">
+                        <p class="text-[10px] text-slate-400 mb-1">Ditolak</p>
+                        <p id="la-tolak" class="text-xl font-extrabold text-rose-400">0</p>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-3 mb-3">
+                    <button onclick="muatLogAkses()" class="cursor-pointer bg-emerald-600 hover:bg-emerald-500 text-white font-medium text-sm px-5 py-2.5 rounded-xl shadow-lg shadow-emerald-950/40 transition-all flex items-center gap-2">
+                        <i class="fas fa-sync-alt"></i> Muat Ulang
+                    </button>
+                    <div class="flex-1 min-w-[200px] max-w-md relative">
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-slate-400"><i class="fas fa-search text-xs"></i></span>
+                        <input type="text" id="la-cari" oninput="renderLogAkses()" placeholder="Cari device id, merek, tipe, atau nama staf..." class="w-full bg-slate-950 border border-slate-800 rounded-xl pl-9 pr-4 py-2.5 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500 transition-colors">
+                    </div>
+                </div>
+                <p id="la-pesan" class="text-xs mb-3 h-4"></p>
+
+                <div class="bg-slate-950/40 border border-slate-800 rounded-2xl overflow-hidden shadow-xl">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse whitespace-nowrap text-xs md:text-sm">
+                            <thead>
+                                <tr class="bg-slate-950 text-slate-300 font-semibold border-b border-slate-800 tracking-wide">
+                                    <th class="py-3.5 px-4 text-center">No</th>
+                                    <th class="py-3.5 px-4">Device ID</th>
+                                    <th class="py-3.5 px-4">Merek HP</th>
+                                    <th class="py-3.5 px-4">Tipe HP</th>
+                                    <th class="py-3.5 px-4">Waktu Login</th>
+                                    <th class="py-3.5 px-4">Nama Staf</th>
+                                    <th class="py-3.5 px-4">Status Akses</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tbody-log-akses" class="divide-y divide-slate-900 text-slate-300"></tbody>
+                        </table>
+                    </div>
+                </div>
+                <datalist id="la-daftar-staf"></datalist>
+            </section>
+
             <section id="content-mis-update-status-anggota" class="tab-content hidden animate-fade-in">
                 <header class="mb-6 border-b border-slate-800 pb-4">
                     <h2 class="text-2xl font-bold text-slate-100 flex items-center gap-2"><i class="fas fa-file-upload text-cyan-400"></i> Update Status Anggota Staf</h2>
@@ -1140,6 +1200,10 @@
         // Selama belum diisi, data hanya disimpan di browser ini saja.
         const URL_STATUS_ANGGOTA_STAF = "https://script.google.com/macros/s/AKfycbxjU9DNDJCVAUnhZ1ow74p-DPAvAHAzyOAV3T8fJ70pc69GGYl6Ita_SjJ4mIBJvzying/exec";
 
+        // ▼ URL Web App GS untuk LOG AKSES perangkat (Rekap Data MIS › Log Akses).
+        // Isi dengan URL hasil Deploy dari Code_LogAkses.gs.
+        const URL_LOG_AKSES = "https://script.google.com/macros/s/AKfycbwHo2dhb2sdVuRruVqIDilj4N1KOoVnTmE_RbN8ZVfgx9vK7MpnzdAmxvfg0_6ZNO3o/exec";
+
 
         const PASSWORD_ADMIN = "mztxa2026";
         let statusAdminTerverifikasi = false;
@@ -1151,7 +1215,7 @@
         const listStaf = [
             "Nono Sutrisno", "Eka Ramadhan", "Perdi Irawan Saputra", "Indah Rahmayani", "Dikky Hermawan", "Muhammad Sandi", 
             "Ikeu Ekayanti", "Rangga Erlando", "Ari Sundapa", 
-            "Desta Adi Triana", "Muhamad Rizki Nugraha", " Deny Pirmansah"
+            "Ajat Sudrajat", "Desta Adi Triana", " Deny Pirmansah", "Ridwan Herdiana"
         ];
 
         let databaseAnggotaPar = [];
@@ -2733,6 +2797,7 @@
             }
 
             // Tampilkan pop-up notif dulu; navigasi ke menu dilakukan setelah OK diklik
+            periksaAksesLalu(resetBtn, function() {
             sampleInfoPopUp(function() {
                 resetBtn();
                 document.getElementById('landing-page').classList.add('hidden');
@@ -2740,7 +2805,8 @@
                 dropdownDashboardTerbuka = false;
                 toggleDashboardDropdown();
                 gantiTab('progres-kemarin');
-            }, resetBtn);
+            }, function() { resetBtn(); _laTutupNotifDevice(); });
+            });
         }
 
         function kembaliKeAwal() {
@@ -2919,6 +2985,7 @@
             if (tabId === 'mis-progres')  { muatProgresDariServer(); }
             if (tabId === 'mis-ranking')  { muatRankingDariServer(); }
             if (tabId === 'mis-info')     { muatInformasiDariServer(); }
+            if (tabId === 'mis-log-akses') { muatLogAkses(); }
 
             if (sidebarTerbuka && window.innerWidth < 768) toggleSidebar();
         }
@@ -4791,6 +4858,357 @@
             a.remove();
             setTimeout(() => URL.revokeObjectURL(a.href), 1000);
         }
+
+        // =====================================================================
+        // LOG AKSES PERANGKAT  (Rekap Data MIS › Log Akses)
+        // Dicatat otomatis saat user menekan "Mulai Akses".
+        // - Perangkat baru  -> ditambahkan ke daftar (Nama Staf kosong, status Izinkan)
+        // - Perangkat lama  -> hanya Waktu Login yang diperbarui
+        // - Status "Ditolak" -> user tidak bisa masuk sistem (fail-open bila server tidak terjangkau)
+        // =====================================================================
+        const LA_KEY_DEVICE = 'komida_device_id';
+        const LA_KEY_LOKAL  = 'arr_log_akses';
+        let _logAksesData = [];
+
+        function _laEsc(s) {
+            return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        }
+
+        function _laPakaiServer() {
+            return !!URL_LOG_AKSES && !URL_LOG_AKSES.includes("GANTI_DENGAN_URL_DEPLOY_ANDA");
+        }
+
+        function _laWaktuSekarang() {
+            const d = new Date(), p = n => String(n).padStart(2, '0');
+            return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`;
+        }
+
+        function _laFormatWaktu(v) {
+            if (!v) return '-';
+            const s = String(v);
+            const m = s.match(/^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2}):(\d{2})/);
+            if (m && !/Z$|[+-]\d{2}:?\d{2}$/.test(s)) return `${m[3]}/${m[2]}/${m[1]} ${m[4]}:${m[5]}:${m[6]}`;
+            const d = new Date(s);
+            if (isNaN(d)) return s;
+            const p = n => String(n).padStart(2, '0');
+            return `${p(d.getDate())}/${p(d.getMonth() + 1)}/${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`;
+        }
+
+        // ID unik perangkat (dibuat sekali, disimpan di browser HP tersebut)
+        function ambilDeviceId() {
+            let id = null;
+            try { id = localStorage.getItem(LA_KEY_DEVICE); } catch (e) {}
+            if (!id) {
+                let hex = '';
+                try {
+                    const arr = new Uint8Array(6);
+                    crypto.getRandomValues(arr);
+                    hex = Array.from(arr).map(b => b.toString(16).padStart(2, '0')).join('');
+                } catch (e) {
+                    for (let i = 0; i < 12; i++) hex += Math.floor(Math.random() * 16).toString(16);
+                }
+                id = 'DEV-' + hex.toUpperCase();
+                try { localStorage.setItem(LA_KEY_DEVICE, id); } catch (e) {}
+            }
+            return id;
+        }
+
+        function _laTebakMerek(model) {
+            const aturan = [
+                [/^(SM-|GT-|SAMSUNG)/i, 'Samsung'],
+                [/^(Redmi|POCO|Xiaomi|MI\s|M\d{4}[A-Z]\d|\d{5}[A-Z0-9]{3,}$|2\d{6}[A-Z]{1,3}$)/i, 'Xiaomi'],
+                [/^(CPH\d|OPPO)/i, 'Oppo'],
+                [/^(RMX\d|realme)/i, 'Realme'],
+                [/^(vivo|V\d{4}|I\d{4})/i, 'Vivo'],
+                [/^(Infinix)/i, 'Infinix'],
+                [/^(TECNO)/i, 'Tecno'],
+                [/^(Pixel)/i, 'Google'],
+                [/^(moto|XT\d{4})/i, 'Motorola'],
+                [/^(ASUS|ZS\d|AI\d{4})/i, 'Asus'],
+                [/^(HUAWEI|HONOR)/i, 'Huawei/Honor'],
+                [/^(OnePlus|(LE|KB|GM|HD|IN|BE|DN|EB|NE)\d{4}$)/i, 'OnePlus'],
+                [/^(Nokia|TA-\d{4})/i, 'Nokia']
+            ];
+            for (const [re, nama] of aturan) { if (re.test(model || '')) return nama; }
+            return 'Tidak diketahui';
+        }
+
+        // Baca merek & tipe HP dari perangkat yang sedang dipakai login
+        async function ambilInfoPerangkat() {
+            const ua = navigator.userAgent || '';
+            let model = '', platform = '';
+            try {
+                if (navigator.userAgentData && navigator.userAgentData.getHighEntropyValues) {
+                    const h = await navigator.userAgentData.getHighEntropyValues(['model', 'platform']);
+                    model = (h.model || '').trim();
+                    platform = (h.platform || navigator.userAgentData.platform || '').trim();
+                }
+            } catch (e) {}
+
+            let merek = 'Tidak diketahui', tipe = 'Tidak terdeteksi';
+            if (/iPhone|iPad|iPod/i.test(ua)) {
+                merek = 'Apple';
+                tipe = /iPad/i.test(ua) ? 'iPad' : (/iPod/i.test(ua) ? 'iPod' : 'iPhone'); // iOS tidak membuka seri HP
+            } else if (/Android/i.test(ua)) {
+                if (!model) {
+                    const m = ua.match(/Android[^;]*;\s*([^;)]+)/);
+                    if (m) model = m[1].replace(/\s*Build\/.*$/i, '').replace(/\bwv\b/i, '').trim();
+                }
+                if (model && !/^K$/i.test(model)) {  // "K" = placeholder Chrome (UA reduction)
+                    tipe = model;
+                    merek = _laTebakMerek(model);
+                }
+            } else {
+                const os = /Windows/i.test(ua) ? 'Windows' : /Mac OS X|Macintosh/i.test(ua) ? 'macOS' : /CrOS/i.test(ua) ? 'ChromeOS' : /Linux/i.test(ua) ? 'Linux' : (platform || 'OS tidak dikenal');
+                const br = /Edg\//.test(ua) ? 'Edge' : /OPR\//.test(ua) ? 'Opera' : /Firefox\//.test(ua) ? 'Firefox' : /Chrome\//.test(ua) ? 'Chrome' : /Safari\//.test(ua) ? 'Safari' : 'Browser';
+                merek = 'Komputer/Laptop';
+                tipe = `${os} - ${br}`;
+            }
+            return { deviceId: ambilDeviceId(), merek: merek, tipe: tipe };
+        }
+
+        function _laAmbilLokal() {
+            try { return JSON.parse(localStorage.getItem(LA_KEY_LOKAL)) || []; } catch (e) { return []; }
+        }
+
+        // Catat login. Mengembalikan status akses perangkat ("Izinkan" / "Ditolak")
+        async function catatLoginPerangkat() {
+            const info = await ambilInfoPerangkat();
+
+            if (!_laPakaiServer()) {
+                const list = _laAmbilLokal();
+                const ada = list.find(d => d.deviceId === info.deviceId);
+                if (ada) {
+                    ada.waktuLogin = _laWaktuSekarang();   // perangkat lama: hanya update waktu
+                } else {
+                    list.push({ deviceId: info.deviceId, merek: info.merek, tipe: info.tipe, waktuLogin: _laWaktuSekarang(), namaStaf: '', statusAkses: 'Izinkan' });
+                }
+                try { localStorage.setItem(LA_KEY_LOKAL, JSON.stringify(list)); } catch (e) {}
+                return (ada || list[list.length - 1]).statusAkses;
+            }
+
+            const res = await fetch(URL_LOG_AKSES, {
+                method: "POST",
+                headers: { "Content-Type": "text/plain;charset=utf-8" },
+                body: JSON.stringify({ action: "catatLogin", data: info })
+            }).then(r => r.json());
+            if (res.status !== "success") throw new Error(res.message || "Gagal mencatat login.");
+            return res.data.statusAkses;
+        }
+
+        // Dipanggil dari bukaMenuUtama:
+        //  1) catat login  2) Ditolak -> peringatan 10 detik lalu kembali ke login
+        //  3) Diizinkan   -> notif "Device terdaftar" -> (OK) -> notif informasi -> menu
+        function periksaAksesLalu(resetBtn, lanjut) {
+            const batas = new Promise((_, tolak) => setTimeout(() => tolak(new Error('Waktu habis')), 7000));
+            Promise.race([catatLoginPerangkat(), batas])
+                .catch(err => { console.warn('Log akses tidak dapat dicatat:', err); return null; })
+                .then(status => {
+                    if (status === null) { lanjut(); return; }   // server tidak terjangkau: langsung lanjut (fail-open)
+                    if (String(status).trim().toLowerCase() === 'ditolak') {
+                        resetBtn();
+                        tampilkanAksesDitolak();
+                        return;
+                    }
+                    resetBtn();
+                    tampilkanNotifDeviceTerdaftar(lanjut);
+                });
+        }
+
+        function _laBuatOverlay(id, isiHtml) {
+            const lama = document.getElementById(id);
+            if (lama) lama.remove();
+            const el = document.createElement('div');
+            el.id = id;
+            el.style.cssText = 'position:fixed; inset:0; z-index:9999; background:rgba(0,0,0,0.7); backdrop-filter:blur(4px); display:flex; align-items:center; justify-content:center; padding:16px;';
+            el.innerHTML = isiHtml;
+            document.body.appendChild(el);
+            return el;
+        }
+
+        // Notif pertama: device terdaftar
+        function tampilkanNotifDeviceTerdaftar(onOk) {
+            const modal = _laBuatOverlay('modal-device-terdaftar', `
+                <div style="background:#0f172a; border:1px solid #334155; border-radius:20px; max-width:400px; width:100%; padding:28px; box-shadow:0 20px 60px rgba(0,0,0,.6); text-align:center;">
+                    <div style="font-size:40px; margin-bottom:8px;">✅</div>
+                    <h3 style="color:#6ee7b7; font-weight:700; font-size:17px; margin:0 0 8px 0;">Device Log</h3>
+                    <p style="color:#cbd5e1; font-size:14px; line-height:1.6; margin:0 0 14px 0;">Device anda terdaftar sebagai staf cabang Ciledug</p>
+                    <p style="color:#67e8f9; font-family:monospace; font-size:12px; background:#1e293b; border:1px solid #334155; border-radius:10px; padding:6px; margin:0 0 18px 0;">${_laEsc(ambilDeviceId())}</p>
+                    <button id="btn-oke-device" style="cursor:pointer; background:linear-gradient(90deg,#4f46e5,#0891b2); color:#fff; border:none; border-radius:12px; padding:10px 32px; font-size:14px; font-weight:600;">Oke</button>
+                </div>`);
+            document.getElementById('btn-oke-device').onclick = function () {
+                // Modal ini tetap tampil sampai notifikasi informasi siap (lihat _laTutupNotifDevice),
+                // supaya halaman login tidak sempat terlihat di antara dua notifikasi.
+                this.disabled = true;
+                this.style.opacity = '0.7';
+                this.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Memuat...';
+                if (onOk) onOk();   // lanjut ke notifikasi informasi
+            };
+        }
+
+        function _laTutupNotifDevice() {
+            const m = document.getElementById('modal-device-terdaftar');
+            if (m) m.remove();
+        }
+
+        // Peringatan device ditolak: hilang sendiri dalam 10 detik, kembali ke halaman login
+        function tampilkanAksesDitolak() {
+            let sisa = 10;
+            const modal = _laBuatOverlay('modal-akses-ditolak', `
+                <div style="background:#0f172a; border:1px solid #7f1d1d; border-radius:20px; max-width:400px; width:100%; padding:28px; box-shadow:0 20px 60px rgba(0,0,0,.6); text-align:center;">
+                    <div style="font-size:40px; margin-bottom:8px;">⚠️</div>
+                    <h3 style="color:#fca5a5; font-weight:700; font-size:17px; margin:0 0 8px 0;">Peringatan</h3>
+                    <p style="color:#e2e8f0; font-size:14px; line-height:1.6; margin:0 0 14px 0;">Device anda tidak terdaftar sebagai staf Ciledug</p>
+                    <p style="color:#67e8f9; font-family:monospace; font-size:12px; background:#1e293b; border:1px solid #334155; border-radius:10px; padding:6px; margin:0 0 14px 0;">${_laEsc(ambilDeviceId())}</p>
+                    <p style="color:#64748b; font-size:12px; margin:0;">Kembali ke halaman login dalam <b id="hitung-mundur-ditolak" style="color:#fca5a5;">${sisa}</b> detik</p>
+                </div>`);
+            const timer = setInterval(function () {
+                sisa--;
+                const el = document.getElementById('hitung-mundur-ditolak');
+                if (el) el.textContent = sisa;
+                if (sisa <= 0) {
+                    clearInterval(timer);
+                    modal.remove();
+                    // pastikan tetap di halaman login
+                    document.getElementById('main-menu-page').classList.add('hidden');
+                    document.getElementById('landing-page').classList.remove('hidden');
+                }
+            }, 1000);
+        }
+
+        // ---------------- Halaman admin: Rekap Data MIS › Log Akses ----------------
+        function _laPesan(teks, warna, otomatisHilang) {
+            const el = document.getElementById('la-pesan');
+            if (!el) return;
+            const peta = { slate: 'text-slate-400', emerald: 'text-emerald-400', rose: 'text-rose-400' };
+            el.className = 'text-xs mb-3 h-4 ' + (peta[warna] || peta.slate);
+            el.textContent = teks;
+            clearTimeout(_laPesan._t);
+            if (otomatisHilang) _laPesan._t = setTimeout(() => { el.textContent = ''; }, 2000);
+        }
+
+        function _laHitungStatistik() {
+            const set = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
+            set('la-total', _logAksesData.length);
+            set('la-izin', _logAksesData.filter(d => String(d.statusAkses).toLowerCase() !== 'ditolak').length);
+            set('la-tolak', _logAksesData.filter(d => String(d.statusAkses).toLowerCase() === 'ditolak').length);
+        }
+
+        function _laWarnaSelect(sel) {
+            const tolak = sel.value === 'Ditolak';
+            sel.className = 'border rounded-lg px-2 py-1.5 text-xs font-semibold focus:outline-none cursor-pointer ' +
+                (tolak ? 'bg-rose-950/60 border-rose-700 text-rose-300' : 'bg-emerald-950/60 border-emerald-700 text-emerald-300');
+        }
+
+        function renderLogAkses() {
+            const tbody = document.getElementById('tbody-log-akses');
+            if (!tbody) return;
+
+            const dl = document.getElementById('la-daftar-staf');
+            if (dl && !dl.children.length && typeof listStaf !== 'undefined' && Array.isArray(listStaf)) {
+                dl.innerHTML = listStaf.map(s => `<option value="${_laEsc(String(s).trim())}"></option>`).join('');
+            }
+
+            _laHitungStatistik();
+            const kata = ((document.getElementById('la-cari') || {}).value || '').toLowerCase().trim();
+            const data = _logAksesData
+                .filter(d => !kata || [d.deviceId, d.merek, d.tipe, d.namaStaf].some(v => String(v || '').toLowerCase().includes(kata)))
+                .sort((a, b) => String(b.waktuLogin).localeCompare(String(a.waktuLogin)));
+
+            if (!data.length) {
+                tbody.innerHTML = `<tr><td colspan="7" class="text-center py-8 text-slate-500 italic">${_logAksesData.length ? 'Tidak ada data yang cocok.' : 'Belum ada perangkat yang tercatat.'}</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = data.map((d, i) => {
+                const tolak = String(d.statusAkses).toLowerCase() === 'ditolak';
+                const warna = tolak ? 'bg-rose-950/60 border-rose-700 text-rose-300' : 'bg-emerald-950/60 border-emerald-700 text-emerald-300';
+                return `
+                <tr class="hover:bg-slate-900/50">
+                    <td class="py-3 px-4 text-center text-slate-500">${i + 1}</td>
+                    <td class="py-3 px-4 font-mono text-xs text-cyan-300">${_laEsc(d.deviceId)}</td>
+                    <td class="py-3 px-4">${_laEsc(d.merek)}</td>
+                    <td class="py-3 px-4">${_laEsc(d.tipe)}</td>
+                    <td class="py-3 px-4 text-slate-400">${_laEsc(_laFormatWaktu(d.waktuLogin))}</td>
+                    <td class="py-3 px-4">
+                        <input type="text" list="la-daftar-staf" data-id="${_laEsc(d.deviceId)}" value="${_laEsc(d.namaStaf)}" placeholder="Isi nama staf" onchange="simpanNamaStafLog(this)"
+                               class="w-48 bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-1.5 text-xs text-slate-100 placeholder-slate-600 focus:outline-none focus:border-indigo-500">
+                    </td>
+                    <td class="py-3 px-4">
+                        <select data-id="${_laEsc(d.deviceId)}" onchange="simpanStatusAksesLog(this)" class="border rounded-lg px-2 py-1.5 text-xs font-semibold focus:outline-none cursor-pointer ${warna}">
+                            <option value="Izinkan" ${tolak ? '' : 'selected'}>Izinkan</option>
+                            <option value="Ditolak" ${tolak ? 'selected' : ''}>Ditolak</option>
+                        </select>
+                    </td>
+                </tr>`;
+            }).join('');
+        }
+
+        function muatLogAkses() {
+            const tbody = document.getElementById('tbody-log-akses');
+            const banner = document.getElementById('la-banner');
+            if (banner) banner.classList.toggle('hidden', _laPakaiServer());
+            if (!tbody) return;
+
+            if (!_laPakaiServer()) {
+                _logAksesData = _laAmbilLokal();
+                renderLogAkses();
+                return;
+            }
+
+            tbody.innerHTML = `<tr><td colspan="7" class="text-center py-8 text-slate-400 italic"><i class="fas fa-spinner fa-spin mr-2"></i>Menghubungkan ke server cloud...</td></tr>`;
+            fetch(`${URL_LOG_AKSES}?action=getLogAkses&kunci=${encodeURIComponent(PASSWORD_ADMIN)}`, { method: "GET", mode: "cors" })
+                .then(r => r.json())
+                .then(res => {
+                    if (res.status !== "success") throw new Error(res.message || "Gagal memuat data.");
+                    _logAksesData = res.data || [];
+                    renderLogAkses();
+                })
+                .catch(err => {
+                    console.error(err);
+                    tbody.innerHTML = `<tr><td colspan="7" class="text-center py-8 text-rose-400 italic">Gagal memuat log akses: ${_laEsc(err.message)}</td></tr>`;
+                });
+        }
+
+        function simpanNamaStafLog(el) {
+            _laSimpan(el.dataset.id, { namaStaf: el.value.trim() });
+        }
+
+        function simpanStatusAksesLog(el) {
+            _laWarnaSelect(el);
+            _laSimpan(el.dataset.id, { statusAkses: el.value });
+        }
+
+        function _laSimpan(deviceId, perubahan) {
+            const item = _logAksesData.find(d => d.deviceId === deviceId);
+            if (!item) return;
+            const lama = Object.assign({}, item);
+            Object.assign(item, perubahan);
+            _laHitungStatistik();
+            _laPesan('Menyimpan...', 'slate');
+
+            let janji;
+            if (_laPakaiServer()) {
+                janji = fetch(URL_LOG_AKSES, {
+                    method: "POST",
+                    headers: { "Content-Type": "text/plain;charset=utf-8" },
+                    body: JSON.stringify({ action: "updateLogAkses", kunci: PASSWORD_ADMIN, data: Object.assign({ deviceId: deviceId }, perubahan) })
+                })
+                    .then(r => r.json())
+                    .then(res => { if (res.status !== "success") throw new Error(res.message || "Gagal menyimpan."); });
+            } else {
+                janji = Promise.resolve().then(() => localStorage.setItem(LA_KEY_LOKAL, JSON.stringify(_logAksesData)));
+            }
+
+            janji
+                .then(() => _laPesan('Tersimpan ✓', 'emerald', true))
+                .catch(err => {
+                    Object.assign(item, lama);   // kembalikan tampilan bila gagal
+                    renderLogAkses();
+                    _laPesan('Gagal menyimpan: ' + err.message, 'rose');
+                });
+        }
+
 
     </script>
 </body>
