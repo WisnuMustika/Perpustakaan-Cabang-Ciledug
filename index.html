@@ -34,6 +34,55 @@ button:active{scale:.97}
 @keyframes tumbuh{from{transform:scaleX(0)}}
 @media (prefers-reduced-motion:reduce){*,body::before{animation:none!important}}
 </style>
+
+<style id="perbaikan-modal-mobile">
+/* Modal detail: tombol tutup selalu terlihat, daftar panjang digulir di area isi. */
+.detail-modal-overlay {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-top: max(8px, env(safe-area-inset-top));
+    padding-bottom: max(8px, env(safe-area-inset-bottom));
+}
+.detail-modal-panel {
+    width: 100%;
+    height: min(85vh, 760px);
+    max-height: calc(100vh - 24px);
+    min-height: 0;
+    overflow: hidden;
+}
+.detail-modal-header {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    flex: 0 0 auto;
+    background: #0f172a;
+}
+#modal-double-body,
+#modal-belum-monitoring-body {
+    min-height: 0;
+    flex: 1 1 auto;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    padding-bottom: max(16px, env(safe-area-inset-bottom));
+}
+@supports (height: 100dvh) {
+    .detail-modal-panel {
+        height: min(85dvh, 760px);
+        max-height: calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+    }
+}
+@media (max-width: 640px) {
+    .detail-modal-panel {
+        height: min(88dvh, 760px);
+        border-radius: 18px;
+    }
+    .detail-modal-header {
+        padding-top: max(12px, env(safe-area-inset-top));
+    }
+}
+</style>
+
 </head>
 <body class="bg-slate-900 text-slate-100 font-sans antialiased overflow-x-hidden">
 
@@ -1078,10 +1127,10 @@ button:active{scale:.97}
     </div>
 
     <!-- MODAL: Detail Double Pinjaman -->
-    <div id="modal-double-pinjaman" class="hidden fixed inset-0 z-[999] flex items-end sm:items-center justify-center" style="background:rgba(2,6,23,0.80);backdrop-filter:blur(6px);" onclick="tutupModalDouble(event)">
-        <div class="bg-slate-900 border border-slate-700 rounded-t-2xl sm:rounded-2xl w-full sm:max-w-lg max-h-[85vh] flex flex-col shadow-2xl" onclick="event.stopPropagation()">
+    <div id="modal-double-pinjaman" class="detail-modal-overlay hidden fixed inset-0 z-[999] flex items-center justify-center p-2 sm:p-4" style="background:rgba(2,6,23,0.80);backdrop-filter:blur(6px);" onclick="tutupModalDouble(event)">
+        <div class="detail-modal-panel bg-slate-900 border border-slate-700 rounded-2xl w-full sm:max-w-lg flex flex-col shadow-2xl" onclick="event.stopPropagation()">
             <!-- Header modal -->
-            <div class="flex items-center justify-between px-5 py-4 border-b border-slate-800 shrink-0">
+            <div class="detail-modal-header flex items-center justify-between px-4 sm:px-5 py-3 sm:py-4 border-b border-slate-800 shrink-0">
                 <div class="flex items-center gap-3">
                     <div class="w-9 h-9 rounded-xl bg-rose-500/15 text-rose-400 flex items-center justify-center">
                         <i class="fas fa-clone text-sm"></i>
@@ -1091,7 +1140,7 @@ button:active{scale:.97}
                         <p class="text-[11px] text-slate-500">Anggota dengan nomor ID yang sama</p>
                     </div>
                 </div>
-                <button onclick="tutupModalDouble()" class="w-8 h-8 flex items-center justify-center rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 transition-all cursor-pointer">
+                <button onclick="tutupModalDouble()" class="w-10 h-10 min-w-10 flex items-center justify-center rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 transition-all cursor-pointer" aria-label="Tutup detail">
                     <i class="fas fa-times text-xs"></i>
                 </button>
             </div>
@@ -1102,9 +1151,9 @@ button:active{scale:.97}
     </div>
 
     <!-- MODAL: Data Belum Dimonitoring Per Staf -->
-    <div id="modal-belum-monitoring-staf" class="hidden fixed inset-0 z-[999] flex items-end sm:items-center justify-center" style="background:rgba(2,6,23,0.80);backdrop-filter:blur(6px);" onclick="tutupModalBelumMonitoringStaf(event)">
-        <div class="bg-slate-900 border border-slate-700 rounded-t-2xl sm:rounded-2xl w-full sm:max-w-lg max-h-[85vh] flex flex-col shadow-2xl" onclick="event.stopPropagation()">
-            <div class="flex items-center justify-between px-5 py-4 border-b border-slate-800 shrink-0">
+    <div id="modal-belum-monitoring-staf" class="detail-modal-overlay hidden fixed inset-0 z-[999] flex items-center justify-center p-2 sm:p-4" style="background:rgba(2,6,23,0.80);backdrop-filter:blur(6px);" onclick="tutupModalBelumMonitoringStaf(event)">
+        <div class="detail-modal-panel bg-slate-900 border border-slate-700 rounded-2xl w-full sm:max-w-lg flex flex-col shadow-2xl" onclick="event.stopPropagation()">
+            <div class="detail-modal-header flex items-center justify-between px-4 sm:px-5 py-3 sm:py-4 border-b border-slate-800 shrink-0">
                 <div class="flex items-center gap-3">
                     <div class="w-9 h-9 rounded-xl bg-rose-500/15 text-rose-400 flex items-center justify-center">
                         <i class="fas fa-clipboard-list text-sm"></i>
@@ -1114,7 +1163,7 @@ button:active{scale:.97}
                         <p class="text-[11px] text-slate-500">Daftar anggota yang belum dimonitoring</p>
                     </div>
                 </div>
-                <button onclick="tutupModalBelumMonitoringStaf()" class="w-8 h-8 flex items-center justify-center rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 transition-all cursor-pointer">
+                <button onclick="tutupModalBelumMonitoringStaf()" class="w-10 h-10 min-w-10 flex items-center justify-center rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 transition-all cursor-pointer" aria-label="Tutup detail">
                     <i class="fas fa-times text-xs"></i>
                 </button>
             </div>
