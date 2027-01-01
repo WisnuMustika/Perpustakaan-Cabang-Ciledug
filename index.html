@@ -2569,11 +2569,17 @@ button:active{scale:.97}
                 let htmlBox = "";
 
                 filtered.forEach((item, index) => {
-                    const defaultAvatar = "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?q=80&w=120";
+                    // Jika URL foto kosong, tampilkan avatar bawaan bergaya WhatsApp
+                    // (lingkaran abu-abu dengan siluet orang), bukan foto acak dari internet.
+                    const fotoRanking = (item.img || '').trim();
+                    const avatarRanking = fotoRanking
+                        ? `<img src="${fotoRanking}" alt="Foto ${item.nama || 'pemenang'}" class="w-14 h-14 rounded-full object-cover border-2 ${borderColor}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+                           <div class="w-14 h-14 rounded-full bg-slate-600 border-2 ${borderColor} items-center justify-center text-slate-300 text-2xl" style="display:none"><i class="fas fa-user"></i></div>`
+                        : `<div class="w-14 h-14 rounded-full bg-slate-600 border-2 ${borderColor} flex items-center justify-center text-slate-300 text-2xl"><i class="fas fa-user"></i></div>`;
                     htmlBox += `
                         <div class="bg-slate-950/70 p-5 rounded-2xl border border-slate-800 flex items-center gap-4 relative overflow-hidden animate-fade-in">
                             <div class="absolute right-3 top-2 text-amber-500 font-extrabold text-lg font-mono opacity-25">#${index + 1}</div>
-                            <img src="${item.img || defaultAvatar}" alt="Foto" class="w-14 h-14 rounded-xl object-cover border-2 ${borderColor}">
+                            ${avatarRanking}
                             <div>
                                 <h4 class="font-bold text-slate-200 text-sm">| ${item.nama}</h4>
                                 <p class="text-[11px] text-slate-400 mb-1">${item.sub}</p>
@@ -2960,7 +2966,12 @@ button:active{scale:.97}
             }
         }
 
-        function gantiTab(tabId) {
+        let rankingCountdownAktif = false;
+        function gantiTab(tabId, lewatiCountdown = false) {
+            if (tabId === 'ranking' && !lewatiCountdown) {
+                if (!rankingCountdownAktif) mulaiCountdownRanking();
+                return;
+            }
             const contents = document.querySelectorAll('.tab-content');
             contents.forEach(content => content.classList.add('hidden'));
 
@@ -5258,5 +5269,66 @@ button:active{scale:.97}
   grafik();
 })();
 </script>
+
+<style>
+#ranking-countdown-overlay{position:fixed;inset:0;z-index:99999;display:none;align-items:center;justify-content:center;padding:24px;background:radial-gradient(circle at center,#172554 0%,#020617 72%);color:#fff;text-align:center;overflow:hidden}
+#ranking-countdown-overlay.show{display:flex}
+#ranking-countdown-overlay .rc-content{position:relative;z-index:2;max-width:520px;width:100%}
+#ranking-countdown-number{font-size:clamp(6rem,25vw,11rem);font-weight:900;line-height:1;text-shadow:0 0 28px rgba(250,204,21,.65);color:#facc15;animation:rc-pop .85s ease both}
+#ranking-countdown-title{font-size:clamp(1.2rem,4vw,2rem);font-weight:800;margin-bottom:12px}
+#ranking-countdown-sub{color:#cbd5e1;font-size:1rem;margin-top:12px}
+.rc-confetti{position:absolute;top:-20px;width:9px;height:15px;border-radius:2px;animation:rc-fall var(--dur) linear forwards;opacity:.95}
+@keyframes rc-pop{0%{transform:scale(.35) rotate(-12deg);opacity:0}65%{transform:scale(1.15);opacity:1}100%{transform:scale(1)}}
+@keyframes rc-fall{to{transform:translate3d(var(--drift),110vh,0) rotate(900deg);opacity:.9}}
+@keyframes rc-glow{50%{filter:brightness(1.5);transform:scale(1.04)}}
+@media(prefers-reduced-motion:reduce){#ranking-countdown-number,.rc-confetti{animation-duration:.01ms!important}}
+</style>
+<div id="ranking-countdown-overlay" role="status" aria-live="assertive">
+  <div class="rc-content">
+    <div class="text-5xl mb-5">🏆</div>
+    <div id="ranking-countdown-title">Siap-siap untuk melihat sang juara!</div>
+    <div id="ranking-countdown-number">3</div>
+    <div id="ranking-countdown-sub">Momen pengumuman dimulai...</div>
+  </div>
+</div>
+<script>
+(function(){
+  let berjalan = false;
+  const jeda = ms => new Promise(resolve => setTimeout(resolve, ms));
+  function buatConfetti(overlay){
+    const warna=['#facc15','#fb7185','#38bdf8','#4ade80','#c084fc','#ffffff','#fb923c'];
+    for(let i=0;i<110;i++){
+      const el=document.createElement('span'); el.className='rc-confetti';
+      el.style.left=(Math.random()*100)+'%'; el.style.background=warna[i%warna.length];
+      el.style.setProperty('--dur',(2.2+Math.random()*2.2)+'s');
+      el.style.setProperty('--drift',((Math.random()-.5)*240)+'px');
+      el.style.animationDelay=(Math.random()*.55)+'s';
+      el.style.width=(6+Math.random()*7)+'px'; el.style.height=(9+Math.random()*11)+'px';
+      overlay.appendChild(el);
+    }
+  }
+  window.mulaiCountdownRanking = async function(){
+    if(berjalan) return; berjalan=true;
+    const overlay=document.getElementById('ranking-countdown-overlay');
+    const angka=document.getElementById('ranking-countdown-number');
+    const judul=document.getElementById('ranking-countdown-title');
+    const sub=document.getElementById('ranking-countdown-sub');
+    overlay.querySelectorAll('.rc-confetti').forEach(x=>x.remove());
+    overlay.classList.add('show');
+    judul.textContent='Siap-siap untuk melihat sang juara!';
+    sub.textContent='Momen pengumuman dimulai...';
+    for(const n of [3,2,1]){ angka.textContent=n; angka.style.animation='none'; void angka.offsetWidth; angka.style.animation='rc-pop .85s ease both'; await jeda(900); }
+    angka.textContent='🏆'; judul.textContent='SELAMAT KEPADA PARA JUARA!';
+    sub.textContent='Inilah hasil ranking terbaik bulan ini!';
+    buatConfetti(overlay);
+    await jeda(1900);
+    overlay.classList.remove('show'); overlay.querySelectorAll('.rc-confetti').forEach(x=>x.remove());
+    berjalan=false;
+    // Buka halaman ranking setelah hitung mundur dan efek perayaan selesai.
+    window.gantiTab('ranking', true);
+  };
+})();
+</script>
+
 </body>
 </html>
